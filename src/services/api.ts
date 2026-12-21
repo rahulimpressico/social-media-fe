@@ -6,7 +6,11 @@ export class ApiError extends Error {
   }
 }
 
-const BASE = "/api/v1";
+/**
+ * Same-origin by default: Netlify proxies /api/* to the backend, which keeps the auth cookie first-party.
+ * Set VITE_API_URL (e.g. "https://my-api.onrender.com") only to call a backend directly.
+ */
+export const BASE = `${(import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "")}/api/v1`;
 let refreshing: Promise<string | null> | null = null;
 
 /** Single-flight refresh: concurrent 401s share one rotation (rotation would otherwise trip reuse detection). */
