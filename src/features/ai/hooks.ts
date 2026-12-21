@@ -7,7 +7,7 @@ export type ProviderInfo = { id: string; label: string; free_tier: boolean; defa
 type KeyInfo = { provider: string; model: string } | null;
 /** `free` is the workspace's shared key; `my_paid` is the signed-in user's own private key. */
 export type AiSettings = { providers: ProviderInfo[]; free: KeyInfo; my_paid: KeyInfo; server_default: boolean };
-export type AgentInfo = { id: string; label: string; description: string; tier: Tier; soon?: boolean };
+export type AgentInfo = { id: string; label: string; description: string; tier: Tier; soon?: boolean; live?: boolean };
 
 export function useAiSettings() {
   const { ws } = useCurrentWorkspace();

@@ -24,7 +24,7 @@ export function Overview() {
   const plan: PlanItem[] | undefined = week.data?.map((i) => ({ id: i.id, day: parseYmd(i.planned_date).toLocaleDateString(undefined, { weekday: "short" }), topic: entryLabel(i), format: LABEL(i.post_type), platform: i.platforms.map(LABEL).join(", "), status: i.status }));
   return (
     <>
-      <PageHeader title="Competitor statistics" actions={<div className="flex items-center gap-2"><RangeTabs value={range} onChange={setRange} /><GuideButton /></div>} />
+      <PageHeader title="Competitor statistics" actions={<div className="flex w-full items-center gap-2 sm:w-auto"><div className="min-w-0 flex-1 sm:flex-none"><RangeTabs value={range} onChange={setRange} /></div><GuideButton /></div>} />
       <div className="grid gap-4 xl:grid-cols-[3fr_2fr]">
         <Panel title="Average interactions per post" empty><EngagementChart points={[]} /></Panel>
         <PlatformStatCards />

@@ -6,7 +6,7 @@ import { afterEach, vi } from "vitest";
 import { useAuth } from "../../store/auth";
 import { StudioPage } from "./StudioPage";
 
-const agents = [{ id: "custom", label: "Custom prompt", description: "your own", tier: "free" }, { id: "captions", label: "Captions", description: "5 captions", tier: "free" }, { id: "hashtags", label: "Hashtags", description: "tags", tier: "free" }];
+const agents = [{ id: "custom", label: "Custom prompt", description: "your own", tier: "free" }, { id: "captions", label: "Captions", description: "5 captions", tier: "free", live: true }, { id: "hashtags", label: "Hashtags", description: "tags", tier: "free" }];
 function mount(run: () => Response, onBody: (b: Record<string, unknown>) => void = () => {}, settings: object | null = null) {
   vi.spyOn(globalThis, "fetch").mockImplementation(async (u, init) => {
     const url = String(u);
@@ -91,4 +91,26 @@ test("without a personal paid key the option is hidden and no preference is sent
   await userEvent.click(screen.getByRole("button", { name: /Generate/ }));
   await screen.findByText("x");
   expect(body.use_paid).toBeNull();
+});
+
+test("every agent result has a plain-text download, including the post pack and text agents", async () => {
+  const { toText } = await import("./StudioPage");
+  const pack = toText({ agent: "post_pack", model: "m", key_used: "free", result: { hooks: ["a", "b", "c"], caption: "cap", hashtags: ["#x"], visual: "v", cta: "Save it", format: "reel" } } as never);
+  expect(pack).toContain("1. a");
+  expect(pack).toContain("Caption:\ncap");
+  expect(pack).toContain("CTA: Save it");
+  expect(toText({ agent: "reel_script", model: "m", key_used: "free", result: { text: "HOOK: x" } } as never)).toContain("HOOK: x");
+});
+
+test("live trends is opt-in, sent to the server, and the sources are shown", async () => {
+  let sent: Record<string, unknown> = {};
+  mount(() => new Response(JSON.stringify({ agent: "captions", result: { captions: ["Fresh brew"] }, model: "gemini-x", key_used: "free", ai_generated: true, live: { grounded: true, news: 1, sources: [{ title: "Coffee boom", url: "https://news.example/1", source: "Daily" }] } }), { status: 200 }), (b) => { sent = b; });
+  const box = await screen.findByLabelText(/Live trends/);
+  expect(box).not.toBeChecked();
+  await userEvent.click(box);
+  await userEvent.type(screen.getByLabelText("Topic"), "coffee");
+  await userEvent.click(screen.getByRole("button", { name: "Generate" }));
+  expect(await screen.findByRole("link", { name: "Coffee boom" })).toHaveAttribute("href", "https://news.example/1");
+  expect(sent.live).toBe(true);
+  expect(screen.getByText(/Google Search · 1 news headlines/)).toBeInTheDocument();
 });

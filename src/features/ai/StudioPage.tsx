@@ -10,7 +10,8 @@ import { ymd } from "../calendar/hooks";
 import { atLeast, useCurrentWorkspace } from "../workspace/hooks";
 import { useAgents, useAiSettings } from "./hooks";
 
-type Run = { agent: string; result: Record<string, any>; model: string; key_used: string }; // eslint-disable-line @typescript-eslint/no-explicit-any
+type Source = { title: string; url: string; source?: string };
+type Run = { agent: string; result: Record<string, any>; model: string; key_used: string; live?: { grounded: boolean; news: number; sources: Source[] } }; // eslint-disable-line @typescript-eslint/no-explicit-any
 const area = "w-full rounded-xl border border-border-soft bg-surface-soft p-3.5 text-base focus:border-accent focus:bg-surface focus:outline-none focus:ring-[3px] focus:ring-accent/25 sm:text-sm";
 const PLATFORMS = ["any", "instagram", "facebook", "linkedin", "youtube", "tiktok"];
 const cap = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
@@ -50,7 +51,8 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
 export function toText(run: Run): string {
   const r = run.result;
   const lines: string[] = [];
-  if (run.agent === "custom") lines.push(r.text);
+  if (typeof r.text === "string") lines.push(r.text); // custom, video script, repurpose, replies, 7-day plan
+  else if (run.agent === "post_pack") lines.push("Hooks:", ...(r.hooks as string[]).map((h, i) => `${i + 1}. ${h}`), "", "Caption:", r.caption, "", `Hashtags: ${(r.hashtags as string[]).join(" ")}`, "", "Visual plan:", r.visual, "", `CTA: ${r.cta}`, `Best format: ${r.format}`);
   else if (run.agent === "captions") (r.captions as string[]).forEach((c, i) => lines.push(`${i + 1}. ${c}`, ""));
   else if (run.agent === "hashtags") (["broad", "niche", "branded"] as const).forEach((k) => r[k]?.length && lines.push(`${cap(k)}: ${r[k].join(" ")}`, ""));
   else if (run.agent === "content_ideas") (r.ideas as { title: string; format: string; platform: string; hook: string; why: string }[]).forEach((i, n) => lines.push(`${n + 1}. ${i.title} (${cap(i.format)}, ${cap(i.platform)})`, `   Hook: ${i.hook}`, `   Why: ${i.why}`, ""));
@@ -67,6 +69,11 @@ function Result({ run }: { run: Run }) {
   const r = run.result;
   const box = "rounded-2xl bg-surface-soft p-4";
   if (typeof r.text === "string") return <div className={clsx(box, "flex items-start gap-2")}><p className="flex-1 whitespace-pre-wrap">{r.text}</p><CopyBtn text={r.text} /></div>;
+  if (run.agent === "post_pack") {
+    const pack = r as { hooks: string[]; caption: string; hashtags: string[]; visual: string; cta: string; format: string };
+    const row = (label: string, text: string) => text ? <div className={box}><div className="mb-1 flex items-center justify-between"><h3 className="font-semibold">{label}</h3><CopyBtn text={text} label="Copy" /></div><p className="whitespace-pre-wrap">{text}</p></div> : null;
+    return <div className="space-y-3">{row("Hooks", pack.hooks.map((h, i) => `${i + 1}. ${h}`).join("\n"))}{row("Caption", pack.caption)}{row("Hashtags", pack.hashtags.join(" "))}{row("Visual plan", pack.visual)}{row("Call to action", pack.cta)}{row("Best format", pack.format)}</div>;
+  }
   if (run.agent === "captions") return <ul className="space-y-2">{(r.captions as string[]).map((c, i) => <li key={i} className={clsx(box, "flex items-start gap-2")}><p className="flex-1 whitespace-pre-wrap">{c}</p><CopyBtn text={c} /></li>)}</ul>;
   if (run.agent === "hashtags") {
     return <div className="space-y-3">{(["broad", "niche", "branded"] as const).map((k) => r[k]?.length ? (
@@ -88,12 +95,15 @@ export function StudioPage() {
   const { ws } = useCurrentWorkspace();
   const agents = useAgents();
   const brands = useBrands();
-  const [agent, setAgent] = useState(useSearchParams()[0].get("agent") || "captions");
+  const [picked, setAgent] = useState(useSearchParams()[0].get("agent") || "post_pack");
+  const ids = agents.data?.map((x) => x.id) ?? [];
+  const agent = !ids.length || ids.includes(picked) ? picked : ids.includes("captions") ? "captions" : ids[0]; // fall back if the server does not offer the preferred tool
   const [f, setF] = useState({ topic: "", platform: "any", tone: "", brand_id: "", instructions: "" });
   const keys = useAiSettings();
   const [usePaid, setUsePaid] = useState(false);
+  const [live, setLive] = useState(false);
   const run = useMutation({
-    mutationFn: () => api<Run>(`/workspaces/${ws!.id}/ai/agents/${agent}`, { method: "POST", json: { ...f, brand_id: f.brand_id || null, use_paid: keys.data?.my_paid ? usePaid : null } }),
+    mutationFn: () => api<Run>(`/workspaces/${ws!.id}/ai/agents/${agent}`, { method: "POST", json: { ...f, brand_id: f.brand_id || null, use_paid: keys.data?.my_paid ? usePaid : null, live: live && !!current?.live } }),
   });
   const canRun = atLeast(ws?.role, "editor");
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
@@ -105,22 +115,23 @@ export function StudioPage() {
   return (
     <>
       <PageHeader title="AI Content Studio" description="Small AI helpers for captions, hashtags, ideas and strategy. Results are AI-generated drafts, so review before using." />
-      <div role="group" aria-label="Agent" className="-mx-1 mb-4 flex snap-x gap-2 overflow-x-auto px-1 pb-1">
+      <div role="group" aria-label="Agent" className="-mx-1 mb-5 flex snap-x gap-2 overflow-x-auto px-1 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
         {agents.data?.map((a) => (
           <button key={a.id} aria-pressed={a.id === agent} disabled={a.soon} title={a.soon ? "Coming soon" : undefined} onClick={() => setAgent(a.id)}
-            className={clsx("min-h-11 shrink-0 snap-start rounded-2xl px-4 text-sm font-semibold shadow-card", a.id === agent ? "bg-accent-soft text-accent-ink" : "bg-surface text-ink-2 hover:bg-surface-soft", a.soon && "cursor-not-allowed opacity-60")}>{a.label}{a.soon && <span className="ml-2 rounded-full bg-surface-soft px-2 py-0.5 text-[11px] font-normal">Soon</span>}</button>
+            className={clsx("min-h-11 shrink-0 snap-start rounded-2xl px-4 text-sm font-semibold shadow-card", a.id === agent ? "bg-accent-soft text-accent-ink" : "bg-surface text-ink-2 hover:bg-surface-soft", a.soon && "cursor-not-allowed opacity-60")}>{a.label}{a.id === "post_pack" && <span className="ml-2 rounded-full bg-accent px-2 py-0.5 text-[11px] font-medium text-white">Start here</span>}{a.soon && <span className="ml-2 rounded-full bg-surface-soft px-2 py-0.5 text-[11px] font-normal">Soon</span>}</button>
         ))}
       </div>
       <div className="grid gap-4 lg:grid-cols-[2fr_3fr]">
         <Card className="h-fit p-5">
           <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); run.mutate(); }}>
             {current && <p className="text-sm text-ink-2">{current.description}.</p>}
-            {keys.data?.my_paid && <label className="flex min-h-11 items-start gap-3 rounded-xl bg-surface-soft px-3 py-2 text-sm"><input type="checkbox" className="mt-0.5 size-5 accent-accent" checked={usePaid} onChange={(e) => setUsePaid(e.target.checked)} /><span><span className="font-medium">Use my paid key</span><span className="block text-xs text-ink-2">Billed to you by {keys.data.my_paid.provider}. Off = the shared free key.</span></span></label>}
+            {current?.live && <label className="flex min-h-11 items-start gap-3 rounded-xl bg-surface-soft px-3 py-2 text-sm"><input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-accent" checked={live} onChange={(e) => setLive(e.target.checked)} /><span><span className="font-medium">Live trends (Google)</span><span className="block text-xs text-ink-2">Adds recent Google News headlines, plus Google Search on a Gemini key. A few seconds slower. Ideas are based on what people are talking about now, not a viral guarantee.</span></span></label>}
+            {keys.data?.my_paid && <label className="flex min-h-11 items-start gap-3 rounded-xl bg-surface-soft px-3 py-2 text-sm"><input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-accent" checked={usePaid} onChange={(e) => setUsePaid(e.target.checked)} /><span><span className="font-medium">Use my paid key</span><span className="block text-xs text-ink-2">Billed to you by {keys.data.my_paid.provider}. Off = the shared free key.</span></span></label>}
             {custom ? (
               <Field label="Your prompt"><textarea required rows={7} maxLength={4000} value={f.topic} onChange={set("topic")} placeholder="Write exactly what you want, e.g. 'Write a 5-tweet launch thread for our new espresso machine, playful tone, end with a question.'" className={area} /></Field>
             ) : (<>
               <Field label={agent === "content_strategy" ? "Goal" : "Topic"}><Input required maxLength={500} value={f.topic} onChange={set("topic")} placeholder={agent === "content_strategy" ? "e.g. grow local awareness for a bakery" : "e.g. new summer menu launch"} /></Field>
-              <Field label="Extra instructions (optional)"><textarea rows={3} maxLength={2000} value={f.instructions} onChange={set("instructions")} placeholder="e.g. keep captions under 120 characters, mention the 20% offer, no emojis" className={area} /></Field>
+              <Field label="Extra instructions (optional)"><textarea rows={3} maxLength={2000} value={f.instructions} onChange={set("instructions")} placeholder="Paste a trend, sound or news hook if you have one. Or: mention the 20% offer, write in Hinglish" className={area} /></Field>
             </>)}
             <div className="grid grid-cols-2 gap-3">
               <Field label="Platform"><Select value={f.platform} onChange={set("platform")}>{PLATFORMS.map((p) => <option key={p} value={p}>{cap(p)}</option>)}</Select></Field>
@@ -138,6 +149,13 @@ export function StudioPage() {
             <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent-ink"><Sparkles className="size-3" aria-hidden />AI-generated · {shown.model} · {shown.key_used} key</p>
             <Button type="button" variant="secondary" className="mb-3 ml-2" onClick={() => downloadText(shown)}>Download .txt</Button>
             <Result run={shown} />
+            {shown.live && (
+              <details className="mt-4 rounded-2xl bg-surface-soft p-3 text-sm" open>
+                <summary className="cursor-pointer font-semibold">Live context used{shown.live.grounded ? " · Google Search" : ""}{shown.live.news ? ` · ${shown.live.news} news headlines` : ""}</summary>
+                {shown.live.sources.length ? <ul className="mt-2 space-y-1">{shown.live.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer noopener" className="text-accent-ink underline">{s.title}</a>{s.source && <span className="text-ink-2"> · {s.source}</span>}</li>)}</ul>
+                  : <p className="mt-2 text-ink-2">No live results were available this time, so this was written without them.</p>}
+              </details>
+            )}
           </>) : !run.error && <p className="grid min-h-40 place-items-center rounded-2xl bg-surface-soft px-4 text-center text-sm text-ink-2">Your results will appear here.</p>}
         </Card>
       </div>

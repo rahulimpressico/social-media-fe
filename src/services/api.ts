@@ -6,8 +6,7 @@ export class ApiError extends Error {
   }
 }
 
-/** Same-origin `/api/v1` (proxied by Netlify) unless VITE_API_URL points the browser at the backend directly. */
-export const BASE = `${(import.meta.env.VITE_API_URL ?? "").trim().replace(/\/+$/, "")}/api/v1`;
+const BASE = "/api/v1";
 let refreshing: Promise<string | null> | null = null;
 
 /** Single-flight refresh: concurrent 401s share one rotation (rotation would otherwise trip reuse detection). */
