@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-app-bg: #efebe1;
+  --color-panel-bg: #faf8f3;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f4f1e9;
+  --color-border-soft: #e5e1d6;
+  --color-divider: #eeebe2;
+
+  --color-accent: #0b8577;
+  --color-accent-ink: #07695e;
+  --color-accent-deep: #05544b;
+  --color-accent-soft: #dff3ef;
+
+  --color-ink: #26302f;
+  --color-ink-2: #66706d;
+  --color-ink-label: #3b4644;
+  --color-nav: #55605d;
+  --color-nav-icon: #7e8885;
+
+  --color-success: #1e7a3c;
+  --color-success-bg: #e6f6ea;
+  --color-danger: #c0303f;
+  --color-warn: #ff9f0a;
+  --color-pos: #34c759;
+
+  --color-ig-tint: #ffeaf2;
+  --color-ig-wave: #e0568b;
+  --color-fb-tint: #e8f0ff;
+  --color-fb-wave: #5b8def;
+  --color-li-tint: #e3f4fb;
+  --color-li-wave: #2fa6d6;
+  --color-yt-tint: #ffedea;
+  --color-yt-wave: #ee6a5b;
+
+  /* donut segments: tints of the accent */
+  --color-fmt-1: #0b8577;
+  --color-fmt-2: #4fb5a8;
+  --color-fmt-3: #9fd8d0;
+  --color-fmt-4: #cfe9e5;
+
+  /* legacy scale used by pages not yet redesigned */
+  --color-brand-50: #dff3ef;
+  --color-brand-100: #dff3ef;
+  --color-brand-500: #0b8577;
+  --color-brand-600: #0b8577;
+  --color-brand-700: #07695e;
+
+  --shadow-card: 0 1px 2px rgba(11, 133, 119, 0.05), 0 12px 34px rgba(11, 133, 119, 0.07);
+
+  /* layout + control scale shared by the shell and every page */
+  --container-page: 72.5rem;   /* 1160px: topbar and page content share this edge */
+  --container-search: 32.5rem; /* 520px */
+  --radius-bar: 1.125rem;      /* 18px filter bars */
+  --control-h: 2.875rem;       /* 46px: every button, input and select */
+  --shadow-cta: 0 10px 22px rgba(11, 133, 119, 0.35);
+
+  --animate-slide-in: slide-in 0.2s ease-out;
+  @keyframes slide-in { from { transform: translateX(-100%); } to { transform: none; } }
+}
+
+@utility h-control { height: var(--control-h); }
+/* thin, quiet scrollbar for inner scroll areas such as the sidebar nav */
+@utility scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-nav-icon) 40%, transparent) transparent;
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb { border-radius: 9999px; background: color-mix(in srgb, var(--color-nav-icon) 40%, transparent); }
+}
+
+body { @apply bg-app-bg text-ink antialiased text-[14px]; }
+:focus-visible { @apply outline-[3px] outline-offset-2 outline-accent; }
