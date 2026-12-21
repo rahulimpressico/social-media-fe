@@ -3,6 +3,10 @@
 // which keeps the SameSite=strict login cookie first-party and needs no CORS setup.
 import { writeFileSync } from "node:fs";
 
+if ((process.env.VITE_API_URL ?? "").trim()) {
+  console.log("Netlify: VITE_API_URL is set, the browser calls the backend directly, so no /api proxy redirect is written.");
+  process.exit(0);
+}
 const raw = (process.env.BACKEND_URL ?? "").trim().replace(/\/+$/, "");
 let url;
 try { url = new URL(raw); } catch { /* handled below */ }

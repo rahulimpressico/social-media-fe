@@ -6,7 +6,8 @@ export class ApiError extends Error {
   }
 }
 
-const BASE = "/api/v1";
+/** Same-origin by default (Vite/nginx/Netlify proxy). Set VITE_API_URL (e.g. https://my-api.onrender.com) at build time to call the backend directly. */
+export const BASE = `${(import.meta.env.VITE_API_URL ?? "").trim().replace(/\/+$/, "")}/api/v1`;
 let refreshing: Promise<string | null> | null = null;
 
 /** Single-flight refresh: concurrent 401s share one rotation (rotation would otherwise trip reuse detection). */
