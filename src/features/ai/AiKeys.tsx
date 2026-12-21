@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Button, Card, ErrorNote, Field, Input, Select, Spinner } from "../../components/ui";
 import { api } from "../../services/api";
 import { useCurrentWorkspace } from "../workspace/hooks";
-import { useAiSettings, type ProviderInfo, type Tier } from "./hooks";
+import { useAiSettings, type ProviderInfo } from "./hooks";
 
 type Slot = { id: "free" | "paid"; title: string; desc: string; providers: string[]; path: string };
 const FREE: Slot = { id: "free", title: "Workspace free key", desc: "Shared by everyone in this workspace for small tasks (captions, hashtags, ideas). Free tiers have rate limits.", providers: ["gemini", "groq", "openrouter"], path: "settings/free" };

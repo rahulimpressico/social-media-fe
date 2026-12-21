@@ -1,12 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
-import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { z } from "zod";
-import { Button, Card, ErrorNote, Field, Input, Spinner } from "../../components/ui";
+import { Button, Card, ErrorNote, Field, Input } from "../../components/ui";
 import { api } from "../../services/api";
-import { useAuth, useWorkspaceStore } from "../../store/auth";
+import { useWorkspaceStore } from "../../store/auth";
 import { useWorkspaces, type Workspace } from "./hooks";
 
 const schema = z.object({ name: z.string().trim().min(1, "Give your workspace a name").max(120) });

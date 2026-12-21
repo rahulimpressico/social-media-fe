@@ -1,0 +1,5 @@
+# Netlify reads this file from the published folder (Vite copies public/ into dist/).
+# 1) /api/* is forwarded to the backend on Render, so the browser only talks to the Netlify domain: the login cookie stays first-party, no CORS needed.
+/api/*  https://social-media-be-bx5e.onrender.com/api/:splat  200
+# 2) Single-page app: every other path serves index.html (page refresh and deep links).
+/*      /index.html  200

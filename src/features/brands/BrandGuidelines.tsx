@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Button, Card, ErrorNote, Field, Input, Spinner } from "../../components/ui";
+import { Button, Card, ErrorNote, Input, Spinner } from "../../components/ui";
 import { api } from "../../services/api";
 import { ImageField } from "../modules/fields";
 import { RichText } from "../modules/rich";

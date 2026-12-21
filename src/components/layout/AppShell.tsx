@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { Sparkles, BarChart3, Bell, BookOpen, CalendarDays, Check, ChevronsUpDown, FileText, GitCompare, ShieldCheck, Images, LayoutDashboard, LogOut, Menu, Plus, Search, Settings, Swords, Target, Telescope, Users, X, type LucideIcon, Home, NotebookPen, Bookmark, Compass, Lightbulb, Megaphone, ListChecks } from "lucide-react";
+import { Sparkles, BarChart3, Bell, BookOpen, CalendarDays, Check, ChevronsUpDown, GitCompare, ShieldCheck, Images, LogOut, Menu, Plus, Search, Settings, Swords, Target, Telescope, Users, X, type LucideIcon, Home, NotebookPen, Bookmark, Compass, Lightbulb, Megaphone, ListChecks } from "lucide-react";
 import { useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useSignOut } from "../../features/auth/hooks";
