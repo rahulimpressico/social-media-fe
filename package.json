@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:netlify": "npm run build && node scripts/netlify-redirects.mjs",
     "test": "vitest run"
   },
   "dependencies": {
