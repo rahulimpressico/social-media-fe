@@ -19,7 +19,7 @@ export function BrandGuidelines({ brandId, canEdit }: { brandId: string; canEdit
   const url = `/workspaces/${ws!.id}/brands/${brandId}/guidelines`;
   const q = useQuery({ queryKey: ["guidelines", ws?.id, brandId], queryFn: () => api<G>(url) });
   const [g, setG] = useState<G>(EMPTY);
-  const [color, setColor] = useState("#0b8577");
+  const [color, setColor] = useState("#6b5bde");
   useEffect(() => { if (q.data) setG({ ...EMPTY, ...q.data }); }, [q.data]);
   const save = useMutation({ mutationFn: () => api<G>(url, { method: "PUT", json: g }), onSuccess: () => qc.invalidateQueries({ queryKey: ["guidelines", ws?.id, brandId] }) });
   const visuals = useAssets(g.visual_media_ids);

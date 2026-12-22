@@ -31,7 +31,7 @@ function AuthLayout({ title, subtitle, children }: { title: string; subtitle?: s
           <ul className="mt-8 hidden max-w-md gap-3 lg:grid">
             {PITCH.map(({ icon: Icon, title: t, text }) => (
               <li key={t} className="flex items-center gap-4 rounded-[20px] bg-surface p-4 shadow-card">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-ink"><Icon className="size-5" aria-hidden /></span>
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-ink"><Icon className="size-[18px]" aria-hidden /></span>
                 <span><span className="block font-display font-bold">{t}</span><span className="text-[13px] text-ink-2">{text}</span></span>
               </li>
             ))}
@@ -68,7 +68,7 @@ export function LoginPage() {
             <Input type={show ? "text" : "password"} autoComplete="current-password" className="pr-12" {...register("password")} />
             <button type="button" aria-label={show ? "Hide password" : "Show password"} aria-pressed={show} onClick={() => setShow((v) => !v)}
               className="absolute right-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-xl text-ink-2 hover:text-accent-ink">
-              {show ? <EyeOff className="size-5" aria-hidden /> : <Eye className="size-5" aria-hidden />}
+              {show ? <EyeOff className="size-[18px]" aria-hidden /> : <Eye className="size-[18px]" aria-hidden />}
             </button>
           </div>
         </Field>

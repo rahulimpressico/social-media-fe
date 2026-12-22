@@ -51,7 +51,7 @@ function MakeIdea({ item }: { item: Item }) {
 export const referencesConfig: Config = {
   title: "Reference Library", description: "Save posts, videos, articles and creative references. Turn any of them into a content idea.", singular: "reference", path: "references", link: "reference", writeRole: "editor",
   emptyHint: "Paste a post, video or article link, or upload a screenshot.", defaultSort: "created_at",
-  emptyTitle: "No references yet", emptyIcon: <Bookmark className="size-7" />, emptyChips: ["Posts", "Videos", "Articles", "Screenshots"], emptySecondary: "Upload screenshot",
+  emptyTitle: "No references yet", emptyIcon: <Bookmark className="size-[18px]" />, emptyChips: ["Posts", "Videos", "Articles", "Screenshots"], emptySecondary: "Upload screenshot",
   sorts: [["created_at", "Date saved"], ["updated_at", "Last updated"], ["title", "Title"]],
   filters: [{ key: "platform", label: "Platform", options: opts(REF_PLATFORMS) }, { key: "favourite", label: "Bookmarks", options: [["true", "Bookmarked"]] }, { key: "brand_id", label: "Brand", brand: true }],
   defaults: { title: "", url: "", platform: "instagram", description: "", observations: "", category: "", tags: [], favourite: false, brand_id: "", competitor_id: "", media_id: null },

@@ -142,7 +142,7 @@ function GuideDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-center p-0 sm:p-6">
-      <div className="absolute inset-0 bg-ink/40 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="absolute inset-0 bg-accent-deep/25 backdrop-blur-sm" onClick={onClose} />
       <div role="dialog" aria-modal="true" aria-label="How this app works" className="relative flex h-full w-full max-w-5xl flex-col overflow-hidden bg-panel-bg shadow-2xl sm:h-[88vh] sm:rounded-3xl">
         <header className="relative shrink-0 overflow-hidden bg-gradient-to-br from-accent-deep to-accent px-5 pb-5 pt-5 text-white sm:px-8 sm:pt-7">
           <div aria-hidden className="pointer-events-none absolute -right-10 -top-14 size-52 rounded-full bg-white/10" />
@@ -223,7 +223,7 @@ export function GuideButton() {
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} aria-label="How this app works" title="How this app works"
-        className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface text-accent-ink shadow-card hover:bg-accent-soft sm:size-10"><Info className="size-5" aria-hidden /></button>
+        className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface text-accent-ink shadow-card hover:bg-accent-soft sm:size-10"><Info className="size-[18px]" aria-hidden /></button>
       {open && <GuideDialog onClose={() => setOpen(false)} />}
     </>
   );

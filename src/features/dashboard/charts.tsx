@@ -62,9 +62,9 @@ export function EngagementChart({ points }: { points: EngagementPoint[] }) {
     <div ref={ref} className="w-full">
       <svg width={w} height={h} role="img" onPointerMove={onMove} onPointerLeave={() => setHover(null)}
         aria-label={`Average interactions per post from ${points[0].label} to ${points.at(-1)!.label}. Peak ${Math.round(points[peak].value).toLocaleString()} in ${points[peak].label}.`}>
-        <defs><linearGradient id="eng-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--color-accent)" stopOpacity=".22" /><stop offset="1" stopColor="var(--color-accent)" stopOpacity="0" /></linearGradient></defs>
+        <defs><linearGradient id="eng-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--color-brand-to)" stopOpacity=".2" /><stop offset="1" stopColor="var(--color-brand-from)" stopOpacity="0" /></linearGradient><linearGradient id="eng-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="var(--color-brand-from)" /><stop offset="1" stopColor="var(--color-brand-to)" /></linearGradient></defs>
         {points.length > 1 && <path d={`${line} L${x(points.length - 1)},${h - PAD.b} L${x(0)},${h - PAD.b} Z`} fill="url(#eng-fill)" />}
-        <path d={line} fill="none" stroke="var(--color-accent)" strokeWidth="3" strokeLinecap="round" />
+        <path d={line} fill="none" stroke="url(#eng-line)" strokeWidth="3" strokeLinecap="round" />
         <line x1={pts[active][0]} x2={pts[active][0]} y1={pts[active][1]} y2={h - PAD.b} stroke="var(--color-accent)" strokeOpacity=".3" strokeDasharray="4 4" />
         <circle cx={pts[active][0]} cy={pts[active][1]} r="6" fill="var(--color-surface)" stroke="var(--color-accent)" strokeWidth="3" />
         <g transform={`translate(${tipX},${Math.max(pts[active][1] - 40, 2)})`}>

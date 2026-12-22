@@ -128,7 +128,7 @@ export function SheetCalendar({ calId }: { calId: string }) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <Link to="/calendar" aria-label="All calendars" className={clsx(tbGhost, tbIcon)}><ArrowLeft className="size-5" aria-hidden /></Link>
+        <Link to="/calendar" aria-label="All calendars" className={clsx(tbGhost, tbIcon)}><ArrowLeft className="size-[18px]" aria-hidden /></Link>
         <Pick aria-label="Calendar" value={calId} onChange={(e) => nav(`/calendar/${e.target.value}`)} className="min-w-0 flex-1 basis-40 sm:flex-none sm:basis-auto sm:w-48">{[{ id: calId, name: c.name }, ...calOthers].map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</Pick>
         {canEdit && <Pick aria-label="Brand" value={c.brand_id ?? ""} onChange={(e) => brand.mutate(e.target.value)} className="min-w-0 flex-1 basis-32 sm:flex-none sm:basis-auto sm:w-32"><option value="">No brand</option>{brands.data?.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</Pick>}
         <div className="ml-auto flex flex-wrap items-center gap-2">

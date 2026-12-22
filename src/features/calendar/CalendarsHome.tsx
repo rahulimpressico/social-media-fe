@@ -53,7 +53,7 @@ export function CalendarsHome() {
         actions={canEdit && <div className="flex flex-wrap gap-2"><Button variant="secondary" onClick={() => setSheetOpen(true)}><Table2 className="size-4" aria-hidden />New spreadsheet calendar</Button><Button onClick={() => setOpen(true)}><CalendarPlus className="size-4" aria-hidden />Create new calendar</Button></div>} />
       <ErrorNote error={q.error} />
       {q.isLoading ? <div className="grid place-items-center py-16"><Spinner /></div> : !q.data?.length ? (
-        <Card><Empty icon={<CalendarPlus className="size-5" />} title="No calendars yet">{canEdit ? "Create your first calendar and add posts right here. No file needed." : "Calendars created by your team will appear here."}</Empty>
+        <Card><Empty icon={<CalendarPlus className="size-6" />} title="No calendars yet">{canEdit ? "Create your first calendar and add posts right here. No file needed." : "Calendars created by your team will appear here."}</Empty>
           {canEdit && <div className="pb-8 text-center"><Button onClick={() => setOpen(true)}>Create new calendar</Button></div>}</Card>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

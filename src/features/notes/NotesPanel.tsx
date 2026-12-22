@@ -58,7 +58,7 @@ export function NotesPanel({ entityType, entityId, className }: { entityType: En
           </form>)}
         <ErrorNote error={del.error} />
         {list.isLoading ? <div className="grid place-items-center py-4"><Spinner /></div> : !items.length
-          ? <Empty icon={tab === "note" ? <StickyNote className="size-5" /> : <Link2 className="size-5" />} title={tab === "note" ? "No notes yet" : "No references yet"}>{canWrite ? (tab === "note" ? "Jot down observations, decisions or follow-ups." : "Save articles, posts or pages worth coming back to.") : "Nothing has been added here."}</Empty>
+          ? <Empty icon={tab === "note" ? <StickyNote className="size-[18px]" /> : <Link2 className="size-[18px]" />} title={tab === "note" ? "No notes yet" : "No references yet"}>{canWrite ? (tab === "note" ? "Jot down observations, decisions or follow-ups." : "Save articles, posts or pages worth coming back to.") : "Nothing has been added here."}</Empty>
           : <ul className="divide-y divide-zinc-100">{items.map((n) => {
             const mine = n.created_by === me?.id;
             return (

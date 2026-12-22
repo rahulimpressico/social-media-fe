@@ -85,7 +85,7 @@ export function DailyWorkspace() {
       {q.isLoading ? <div className="grid place-items-center py-16"><Spinner /></div> : d && (<>
         {(d.reminders?.length > 0 || d.overdue_count > 0) && (
           <div role="status" className="mb-4 flex items-start gap-3 rounded-2xl bg-surface p-4 shadow-card">
-            <BellRing className="mt-0.5 size-5 shrink-0 text-warn" aria-hidden />
+            <BellRing className="mt-0.5 size-[18px] shrink-0 text-warn" aria-hidden />
             <div className="text-sm"><p className="font-semibold">{d.overdue_count > 0 && `${d.overdue_count} overdue task${d.overdue_count === 1 ? "" : "s"}`}{d.overdue_count > 0 && d.reminders.length > 0 && " · "}{d.reminders.length > 0 && `${d.reminders.length} reminder${d.reminders.length === 1 ? "" : "s"} due`}</p>
               <ul className="mt-1">{d.reminders.map((r) => <li key={r.id}><Link to={r.href} className="font-medium text-accent-ink underline">{r.title}</Link></li>)}</ul></div>
           </div>

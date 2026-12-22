@@ -42,7 +42,7 @@ function KnowledgeProfile({ brandId, website, canEdit }: { brandId: string; webs
         {extract.isPending && <p role="status" className="mb-3 rounded-md bg-zinc-50 px-3 py-2 text-sm text-zinc-600">Reading your website and extracting facts. This can take up to a minute.</p>}
         {!website && <p className="mb-3 text-sm text-amber-700">Add a website to this brand (Edit) so it can be analyzed.</p>}
         {profile.isLoading || !draft ? <div className="grid place-items-center py-8"><Spinner /></div> : p?.status === "empty" && !dirty ? (
-          <Empty icon={<Sparkles className="size-5" />} title="No profile yet">{website ? "Analyze your website to draft the profile. You can fill it in by hand too." : "Add a website, or fill the profile in by hand below."}</Empty>
+          <Empty icon={<Sparkles className="size-6" />} title="No profile yet">{website ? "Analyze your website to draft the profile. You can fill it in by hand too." : "Add a website, or fill the profile in by hand below."}</Empty>
         ) : null}
         {draft && (
           <div className="space-y-4">
@@ -116,7 +116,7 @@ function Competitors({ brandId, canEdit }: { brandId: string; canEdit: boolean }
       <div className="flex items-center justify-between border-b border-zinc-100 px-4 py-3"><h2 className="font-medium">Competitors</h2>{canEdit && <Button variant="secondary" onClick={() => setModal("new")}><Plus className="size-4" />Add competitor</Button>}</div>
       <ErrorNote error={del.error ?? rmProfile.error} />
       {list.isLoading ? <div className="grid place-items-center py-10"><Spinner /></div> : !list.data?.length
-        ? <Empty icon={<Users className="size-5" />} title="No competitors yet">Add competitors by their Instagram, Facebook, LinkedIn or YouTube profile and website. Research on them comes next.</Empty>
+        ? <Empty icon={<Users className="size-6" />} title="No competitors yet">Add competitors by their Instagram, Facebook, LinkedIn or YouTube profile and website. Research on them comes next.</Empty>
         : <ul className="divide-y divide-zinc-100">{list.data.map((c) => (
           <li key={c.id} className="px-4 py-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -146,7 +146,7 @@ export function BrandDetail() {
   const [editing, setEditing] = useState(false);
   const del = useMutation({ mutationFn: () => api(`/workspaces/${ws!.id}/brands/${id}`, { method: "DELETE" }), onSuccess: () => { qc.invalidateQueries({ queryKey: ["brands", ws?.id] }); nav("/brands"); } });
   if (brand.isLoading) return <div className="grid place-items-center py-20"><Spinner /></div>;
-  if (!brand.data) return <Card><Empty icon={<Users className="size-5" />} title="Brand not found">It may have been deleted. <Link to="/brands" className="text-brand-600">Back to brands</Link></Empty></Card>;
+  if (!brand.data) return <Card><Empty icon={<Users className="size-6" />} title="Brand not found">It may have been deleted. <Link to="/brands" className="text-brand-600">Back to brands</Link></Empty></Card>;
   const b = brand.data, canEdit = atLeast(ws?.role, "editor"), manage = atLeast(ws?.role, "manager");
   return (
     <>

@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from "rea
 import { AppShell } from "../components/layout/AppShell";
 import { Spinner } from "../components/ui";
 import { LoginPage } from "../features/auth/pages";
+import { Landing } from "../features/landing/Landing";
 import { useBootstrapSession } from "../features/auth/hooks";
 import { AdminUsers, SuperAdminOnly } from "../features/admin/AdminUsers";
 import { BrandDetail } from "../features/brands/BrandDetail";
@@ -32,7 +33,7 @@ export function Protected() {
   const { user, ready } = useAuth();
   const loc = useLocation();
   if (!ready) return <Loading />;
-  if (!user) return <Navigate to="/login" state={{ from: loc.pathname + loc.search }} replace />;
+  if (!user) return loc.pathname === "/" ? <Landing /> : <Navigate to="/login" state={{ from: loc.pathname + loc.search }} replace />; // visitors see the landing page at /, everything else asks them to sign in
   return <Outlet />;
 }
 
@@ -55,6 +56,7 @@ export function AppRoutes() {
   useBootstrapSession();
   return (
     <Routes>
+      <Route path="/welcome" element={<Landing />} />
       <Route element={<PublicOnly />}>
         <Route path="/login" element={<LoginPage />} />
       </Route>

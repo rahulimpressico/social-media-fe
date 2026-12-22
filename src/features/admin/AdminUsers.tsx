@@ -142,7 +142,7 @@ export function AdminUsers() {
           <Button type="submit">Search</Button>
         </form>
         <div className="mt-4"><ErrorNote error={list.error ?? err} /></div>
-        {list.isLoading ? <div className="grid place-items-center py-10"><Spinner /></div> : !list.data?.items.length ? <Empty icon={<Search className="size-5" />} title="No users found">Try a different search or filter.</Empty> : (
+        {list.isLoading ? <div className="grid place-items-center py-10"><Spinner /></div> : !list.data?.items.length ? <Empty icon={<Search className="size-6" />} title="No users found">Try a different search or filter.</Empty> : (
           <>
           <ul className="mt-4 space-y-2 md:hidden" aria-label="Users">
             {list.data.items.map((u) => (

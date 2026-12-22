@@ -147,9 +147,9 @@ function ClassicDetail() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             {view !== "table" ? (
               <div className="flex flex-wrap items-center gap-1">
-                <Button variant="ghost" aria-label="Previous" onClick={() => step(-1)}><ChevronLeft className="size-5" aria-hidden /></Button>
+                <Button variant="ghost" aria-label="Previous" onClick={() => step(-1)}><ChevronLeft className="size-[18px]" aria-hidden /></Button>
                 <h2 className="min-w-40 text-center font-display text-lg font-bold" aria-live="polite">{title}</h2>
-                <Button variant="ghost" aria-label="Next" onClick={() => step(1)}><ChevronRight className="size-5" aria-hidden /></Button>
+                <Button variant="ghost" aria-label="Next" onClick={() => step(1)}><ChevronRight className="size-[18px]" aria-hidden /></Button>
                 <Button variant="secondary" onClick={() => { setCursor(new Date()); setDay(today); }}>Today</Button>
               </div>) : <h2 className="font-display text-lg font-bold">All posts</h2>}
             <div role="group" aria-label="View" className="flex gap-1 overflow-x-auto rounded-2xl bg-surface-soft p-1">{VIEWS.map((v) => <button key={v} aria-pressed={view === v} onClick={() => setView(v)} className={seg(view === v)}>{LABEL(v)}</button>)}</div>

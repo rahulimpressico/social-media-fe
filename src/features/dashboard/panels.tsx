@@ -124,7 +124,7 @@ export function OpportunityList({ data, loading, error }: CardData<Opportunity[]
                 <span className="block text-[13px] text-ink-2">{o.summary}</span>
                 <span className="mt-2 flex flex-wrap gap-1.5">{o.tags.map((t) => <span key={t} className={pill}>{t}</span>)}<span className={pill}>{o.sources} {o.sources === 1 ? "source" : "sources"}</span></span>
               </span>
-              <ChevronRight className="size-5 shrink-0 text-ink-2" aria-hidden />
+              <ChevronRight className="size-[18px] shrink-0 text-ink-2" aria-hidden />
             </Link>
           </li>
         ))}

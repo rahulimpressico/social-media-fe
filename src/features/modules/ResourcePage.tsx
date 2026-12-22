@@ -157,7 +157,7 @@ export function ResourcePage({ cfg }: { cfg: Config }) {
       </form>
       <ErrorNote error={list.error ?? del.error ?? patch.error} />
       {list.isLoading ? <div className="grid place-items-center py-16"><Spinner /></div> : !items.length ? (
-        <Card><Empty icon={active || !cfg.emptyIcon ? <Plus className="size-7" /> : cfg.emptyIcon} title={active ? "Nothing matches" : cfg.emptyTitle ?? `No ${cfg.title.toLowerCase()} yet`}
+        <Card><Empty icon={active || !cfg.emptyIcon ? <Plus className="size-[18px]" /> : cfg.emptyIcon} title={active ? "Nothing matches" : cfg.emptyTitle ?? `No ${cfg.title.toLowerCase()} yet`}
           actions={!active && canWrite && <><Button onClick={() => setEditing({})}><Plus className="size-4" aria-hidden />New {cfg.singular}</Button>{cfg.emptySecondary && <Button variant="secondary" onClick={() => setEditing({})}>{cfg.emptySecondary}</Button>}</>}
           chips={active ? undefined : cfg.emptyChips}>{active ? "Try a different search or clear the filters." : cfg.emptyHint}</Empty></Card>
       ) : cfg.group ? (

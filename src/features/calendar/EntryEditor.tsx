@@ -81,7 +81,7 @@ export function EntryEditor({ calendarId, entry, date, canEdit, onClose }: { cal
                   {canEdit && <button type="button" aria-label="Remove media" onClick={() => set("media_ids", f.media_ids.filter((x) => x !== id))} className="absolute right-0.5 top-0.5 grid size-6 place-items-center rounded-full bg-surface/90 text-ink"><X className="size-3.5" aria-hidden /></button>}
                 </div>
               ))}
-              {canEdit && <button type="button" onClick={() => setPicker(true)} className="grid min-h-16 min-w-16 place-items-center rounded-xl border-2 border-dashed border-border-soft px-3 text-xs text-ink-2 hover:border-accent"><span className="grid place-items-center gap-1"><ImagePlus className="size-5" aria-hidden />Add media</span></button>}
+              {canEdit && <button type="button" onClick={() => setPicker(true)} className="grid min-h-16 min-w-16 place-items-center rounded-xl border-2 border-dashed border-border-soft px-3 text-xs text-ink-2 hover:border-accent"><span className="grid place-items-center gap-1"><ImagePlus className="size-[18px]" aria-hidden />Add media</span></button>}
             </div>
           </div>
 

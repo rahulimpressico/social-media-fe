@@ -87,7 +87,7 @@ export function Empty({ icon, title, children, actions, chips }: { icon: ReactNo
 }
 
 export function Spinner({ className }: { className?: string }) {
-  return <Loader2 aria-label="Loading" className={clsx("size-5 animate-spin text-ink-2", className)} />;
+  return <Loader2 aria-label="Loading" className={clsx("size-[18px] animate-spin text-ink-2", className)} />;
 }
 
 export function ErrorNote({ error }: { error: unknown }) {
@@ -131,7 +131,7 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
   }, [onClose]);
   return (
     <div className="fixed inset-0 z-50 grid place-items-center p-4">
-      <div className="absolute inset-0 bg-zinc-900/40" onClick={onClose} />
+      <div className="absolute inset-0 bg-accent-deep/20 backdrop-blur-sm" onClick={onClose} />
       <div role="dialog" aria-modal="true" aria-label={title} className={clsx("relative max-h-[90vh] w-full overflow-auto rounded-xl bg-white shadow-xl", wide ? "max-w-4xl" : "max-w-md")}>
         <div className="sticky top-0 flex items-center justify-between border-b border-zinc-100 bg-white px-5 py-3"><h2 className="font-semibold">{title}</h2><button onClick={onClose} aria-label="Close" className="rounded p-1 text-zinc-500 hover:bg-zinc-100">✕</button></div>
         <div className="p-5">{children}</div>
@@ -152,18 +152,18 @@ export function Logo({ className, hideWord }: { className?: string; hideWord?: b
   const id = useId().replace(/:/g, ""); // gradient ids must be unique per instance, or a hidden copy (desktop sidebar on mobile) steals the reference
   return (
     <span className={clsx("inline-flex items-center gap-2.5", className)}>
-      <svg viewBox="0 0 40 40" className="size-10 shrink-0 drop-shadow-[0_8px_14px_rgba(11,133,119,0.35)]" role="img" aria-label="SocialGraph">
+      <svg viewBox="0 0 40 40" className="size-10 shrink-0 drop-shadow-[0_8px_14px_color-mix(in_srgb,var(--color-brand-from)_35%,transparent)]" role="img" aria-label="SocialGraph">
         <defs>
-          <linearGradient id={`${id}-bg`} x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse"><stop stopColor="#2bb5a4" /><stop offset="1" stopColor="#07695e" /></linearGradient>
+          <linearGradient id={`${id}-bg`} x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse"><stop style={{ stopColor: "var(--color-brand-from)" }} /><stop offset="1" style={{ stopColor: "var(--color-brand-to)" }} /></linearGradient>
           <linearGradient id={`${id}-sheen`} x1="0" y1="0" x2="0" y2="20" gradientUnits="userSpaceOnUse"><stop stopColor="#fff" stopOpacity=".28" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
         </defs>
         <rect width="40" height="40" rx="12" fill={`url(#${id}-bg)`} />
         <rect width="40" height="20" rx="12" fill={`url(#${id}-sheen)`} />
         <path d="M9 28.5 17 19l6 5 8-11" fill="none" stroke="#fff" strokeOpacity=".9" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
         <circle cx="9" cy="28.5" r="2.6" fill="#fff" /><circle cx="17" cy="19" r="2.6" fill="#fff" /><circle cx="23" cy="24" r="2.6" fill="#fff" />
-        <circle cx="31" cy="13" r="3.6" fill="#fff" /><circle cx="31" cy="13" r="1.5" fill="#0b8577" />
+        <circle cx="31" cy="13" r="3.6" fill="#fff" /><circle cx="31" cy="13" r="1.5" style={{ fill: "var(--color-accent)" }} />
       </svg>
-      {!hideWord && <span className="font-display text-[22px] font-extrabold tracking-[-0.035em] text-ink">Social<span className="text-accent">Graph</span></span>}
+      {!hideWord && <span className="font-display text-[22px] font-extrabold tracking-[-0.035em] text-ink">Social<span className="text-gradient">Graph</span></span>}
     </span>
   );
 }
@@ -206,7 +206,7 @@ export function Drawer({ label, onClose, children }: { label: string; onClose: (
   }, []);
   return (
     <div className="fixed inset-0 z-40">
-      <div className="absolute inset-0 bg-ink/25" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 bg-accent-deep/20 backdrop-blur-sm" onClick={onClose} aria-hidden />
       <div ref={panel} role="dialog" aria-modal="true" aria-label={label}
         className="absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col bg-panel-bg pl-[env(safe-area-inset-left)] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-card motion-safe:animate-slide-in">
         {children}

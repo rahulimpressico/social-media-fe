@@ -73,3 +73,13 @@ test("admin route redirects anyone who is not Super Admin", async () => {
   render(wrap(tree, "/admin"));
   expect(screen.getByText("Admin panel")).toBeInTheDocument();
 });
+
+test("visitors who are not signed in see the landing page at /, while other pages still ask them to sign in", () => {
+  const routes = <Routes><Route path="/login" element={<h1>Login screen</h1>} /><Route element={<Protected />}><Route index element={<h1>Daily workspace</h1>} /><Route path="/brands" element={<h1>Brands</h1>} /></Route></Routes>;
+  const { unmount } = render(wrap(routes, "/"));
+  expect(screen.getByRole("heading", { level: 1, name: /outgrow your competitors/ })).toBeInTheDocument();
+  expect(screen.queryByText("Daily workspace")).not.toBeInTheDocument();
+  unmount();
+  render(wrap(routes, "/brands"));
+  expect(screen.getByText("Login screen")).toBeInTheDocument();
+});

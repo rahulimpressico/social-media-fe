@@ -74,7 +74,7 @@ export function ImportFlow({ calId, worksheets, onClose }: { calId: string; work
           <div className="text-right"><Button onClick={onClose}>Close</Button></div>
         </>) : !pv ? (
           <label className="grid cursor-pointer place-items-center gap-2 rounded-2xl border-2 border-dashed border-border-soft bg-surface-soft p-10 text-center text-sm">
-            {busy ? <Spinner /> : <FileSpreadsheet className="size-8 text-accent-ink" aria-hidden />}
+            {busy ? <Spinner /> : <FileSpreadsheet className="size-[18px] text-accent-ink" aria-hidden />}
             <span className="font-semibold">Choose an Excel file (.xlsx or .xls)</span><span className="text-ink-2">All worksheets are read; you choose what to import. Nothing is saved until you confirm.</span>
             <input type="file" aria-label="Excel file" accept=".xlsx,.xls,.xlsm" className="sr-only" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
           </label>

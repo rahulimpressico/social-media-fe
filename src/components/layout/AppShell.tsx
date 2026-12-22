@@ -33,7 +33,7 @@ const ADMIN_NAV: NavItem = { to: "/admin", label: "Admin", icon: ShieldCheck };
 
 
 const initial = (s: string) => s.trim().charAt(0).toUpperCase();
-const iconBtn = "grid size-11 shrink-0 place-items-center rounded-xl text-ink-2 hover:bg-accent-soft hover:text-accent-ink";
+const iconBtn = "grid size-[2.625rem] shrink-0 place-items-center rounded-xl text-ink-2 hover:bg-accent-soft hover:text-accent-ink";
 
 /** `always` shows labels (drawer); otherwise labels collapse to an icon rail below xl. */
 function Sidebar({ always, onNavigate }: { always?: boolean; onNavigate?: () => void }) {
@@ -49,13 +49,13 @@ function Sidebar({ always, onNavigate }: { always?: boolean; onNavigate?: () => 
             <li key={label}>
               {to ? (
                 <NavLink to={to} end={end} onClick={onNavigate} title={label}
-                  className={({ isActive }) => clsx(row, "transition-colors", isActive ? "bg-accent-soft font-semibold text-accent-ink" : "font-medium text-nav hover:bg-surface-soft")}>
-                  <Icon className="size-5 flex-none" aria-hidden />
+                  className={({ isActive }) => clsx(row, "transition-colors", isActive ? "bg-accent-soft font-semibold text-accent-ink" : "font-medium text-nav hover:bg-surface-soft [&_svg]:text-nav-icon")}>
+                  <Icon className="size-4 flex-none" aria-hidden />
                   <span className={clsx(text, "whitespace-nowrap")}>{label}</span>
                 </NavLink>
               ) : (
                 <span aria-disabled="true" title={`${label} (coming soon)`} className={clsx(row, "cursor-not-allowed font-medium text-nav/60")}>
-                  <Icon className="size-5 flex-none text-nav-icon/60" aria-hidden />
+                  <Icon className="size-4 flex-none text-nav-icon/60" aria-hidden />
                   <span className={clsx(text, "whitespace-nowrap")}>{label}</span>
                   <span className="sr-only">(coming soon)</span>
                   <span aria-hidden className={clsx("ml-auto rounded-full bg-surface-soft px-2 py-0.5 text-[11px] text-ink-2", always ? "" : "hidden xl:inline")}>Soon</span>
@@ -111,14 +111,14 @@ function GlobalSearch() {
   const go = (to: string) => { done(); nav(to); };
   return (
     <>
-      <button className={clsx(iconBtn, "md:hidden")} aria-label="Search pages" aria-expanded={open} onClick={() => setOpen(true)}><Search className="size-5" aria-hidden /></button>
+      <button className={clsx(iconBtn, "md:hidden")} aria-label="Search pages" aria-expanded={open} onClick={() => setOpen(true)}><Search className="size-[18px]" aria-hidden /></button>
       <div className={clsx("relative w-full max-w-search", open ? "absolute inset-0 z-10 flex items-center gap-2 bg-panel-bg px-3 md:static md:block md:bg-transparent md:px-0" : "hidden md:block")}>
         <Search className="pointer-events-none absolute left-6 top-1/2 size-4 -translate-y-1/2 text-ink-2 md:left-3.5" aria-hidden />
         <input value={q} onChange={(e) => setQ(e.target.value)} autoFocus={open}
           onKeyDown={(e) => { if (e.key === "Enter" && hits[0]) go(hits[0].to!); if (e.key === "Escape") done(); }}
           placeholder="Jump to a page…" aria-label="Search pages"
           className="h-control w-full rounded-xl border border-border-soft bg-surface pl-10 pr-3 text-base placeholder:text-ink-2/70 focus:border-accent focus:outline-none focus:ring-[3px] focus:ring-accent/25 md:text-sm" />
-        {open && <button className={clsx(iconBtn, "md:hidden")} aria-label="Close search" onClick={done}><X className="size-5" aria-hidden /></button>}
+        {open && <button className={clsx(iconBtn, "md:hidden")} aria-label="Close search" onClick={done}><X className="size-[18px]" aria-hidden /></button>}
         {q && (
           <ul className="absolute left-3 right-3 top-full z-30 mt-1.5 rounded-2xl border border-border-soft bg-surface p-1 shadow-card md:left-0 md:right-0">
             {hits.length ? hits.map((h) => <li key={h.to}><button className={clsx(menuItem, "min-h-11")} onClick={() => go(h.to!)}><h.icon className="size-4" aria-hidden />{h.label}</button></li>) : <li className="px-2.5 py-2 text-sm text-ink-2">No pages match</li>}
@@ -139,18 +139,18 @@ export function AppShell() {
   return (
     <div className="p-3 md:p-5 xl:p-7">
       <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -left-24 -top-24 size-72 rounded-full border-2 border-accent/15" />
-        <div className="absolute -bottom-32 -right-24 size-96 rounded-full border-2 border-accent/15" />
+        <div className="absolute -left-28 -top-28 size-[30rem] rounded-full bg-glow-lavender blur-[80px]" />
+        <div className="absolute -bottom-32 -right-24 size-[32rem] rounded-full bg-glow-pink blur-[70px]" />
       </div>
-      <div className="relative flex min-h-[calc(100vh-1.5rem)] rounded-3xl bg-panel-bg shadow-card md:min-h-[calc(100vh-2.5rem)] md:rounded-[32px] xl:min-h-[calc(100vh-3.5rem)]">
-        <aside className="sticky top-5 hidden h-[calc(100vh-2.5rem)] w-[76px] shrink-0 flex-col self-start md:flex xl:top-7 xl:h-[calc(100vh-3.5rem)] xl:w-[280px]">
+      <div className="relative flex min-h-[calc(100vh-1.5rem)] rounded-[32px] border border-white/80 bg-white/50 shadow-card backdrop-blur-xl md:min-h-[calc(100vh-2.5rem)] xl:min-h-[calc(100vh-3.5rem)]">
+        <aside className="sticky top-5 hidden bg-white/[.72] md:rounded-l-[32px] h-[calc(100vh-2.5rem)] w-[76px] shrink-0 flex-col self-start md:flex xl:top-7 xl:h-[calc(100vh-3.5rem)] xl:w-[280px]">
           <div className="flex h-16 shrink-0 items-center justify-center px-4 xl:justify-start xl:px-7"><Logo className="[&>span:last-child]:sr-only xl:[&>span:last-child]:not-sr-only" /></div>
           <Sidebar />
         </aside>
 
         {drawer && (
           <Drawer label="Main menu" onClose={closeDrawer}>
-            <div className="flex h-16 shrink-0 items-center justify-between pl-7 pr-3"><Logo /><button aria-label="Close menu" className={iconBtn} onClick={closeDrawer}><X className="size-5" aria-hidden /></button></div>
+            <div className="flex h-16 shrink-0 items-center justify-between pl-7 pr-3"><Logo /><button aria-label="Close menu" className={iconBtn} onClick={closeDrawer}><X className="size-[18px]" aria-hidden /></button></div>
             <Sidebar always onNavigate={closeDrawer} />
           </Drawer>
         )}
@@ -159,13 +159,13 @@ export function AppShell() {
           <header className="relative border-b border-divider">
             <div className="mx-auto flex w-full max-w-page flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-8">
               <div className="flex shrink-0 items-center gap-1">
-                <button className={clsx(iconBtn, "-ml-3 md:hidden")} aria-label="Open menu" onClick={() => setDrawer(true)}><Menu className="size-5" aria-hidden /></button>
+                <button className={clsx(iconBtn, "-ml-3 md:hidden")} aria-label="Open menu" onClick={() => setDrawer(true)}><Menu className="size-[18px]" aria-hidden /></button>
                 <WorkspaceSwitcher />
               </div>
               <div className="flex min-w-0 flex-1 basis-0 justify-end md:basis-40 md:justify-center"><GlobalSearch /></div>
               <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-                <Link to="/workspaces/new" aria-label="New workspace" title="New workspace" className={clsx(iconBtn, "bg-accent-soft text-accent-ink")}><Plus className="size-5" aria-hidden /></Link>
-                <Popover align="right" trigger={({ toggle }) => <button onClick={toggle} aria-label="Notifications" className={iconBtn}><Bell className="size-5" aria-hidden /></button>}>
+                <Link to="/workspaces/new" aria-label="New workspace" title="New workspace" className={clsx(iconBtn, "bg-accent-soft text-accent-ink")}><Plus className="size-[18px]" aria-hidden /></Link>
+                <Popover align="right" trigger={({ toggle }) => <button onClick={toggle} aria-label="Notifications" className={iconBtn}><Bell className="size-[18px]" aria-hidden /></button>}>
                   {() => <p className="px-3 py-4 text-sm text-ink-2">No notifications yet.</p>}
                 </Popover>
                 <Popover align="right" trigger={({ toggle }) => (

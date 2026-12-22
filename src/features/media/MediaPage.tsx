@@ -11,7 +11,7 @@ import { fmtSize, isVideo, useFolders, useMedia, type Asset } from "./hooks";
 
 export function Thumb({ a, className }: { a: Asset; className?: string }) {
   return isVideo(a)
-    ? <video src={a.url} muted preload="metadata" className={clsx("bg-zinc-900 object-cover", className)} />
+    ? <video src={a.url} muted preload="metadata" className={clsx("bg-surface-soft object-cover", className)} />
     : <img src={a.url} alt={a.filename} loading="lazy" className={clsx("bg-zinc-100 object-cover", className)} />;
 }
 
@@ -33,7 +33,7 @@ export function MediaBrowser({ selected, onToggle, onOpen }: { selected?: string
         <Select aria-label="Type" value={f.kind} onChange={set("kind")} className="w-32"><option value="">All types</option><option value="image">Images</option><option value="video">Videos</option></Select>
       </div>
       {media.isLoading ? <div className="grid place-items-center py-16"><Spinner /></div>
-        : !media.data?.items.length ? <Card><Empty icon={<ImageIcon className="size-5" />} title={Object.values(f).some(Boolean) ? "No files match" : "No media yet"}>{Object.values(f).some(Boolean) ? "Try a different search or filter." : "Upload images and videos to reuse them across posts."}</Empty></Card>
+        : !media.data?.items.length ? <Card><Empty icon={<ImageIcon className="size-6" />} title={Object.values(f).some(Boolean) ? "No files match" : "No media yet"}>{Object.values(f).some(Boolean) ? "Try a different search or filter." : "Upload images and videos to reuse them across posts."}</Empty></Card>
         : <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">{media.data.items.map((a) => {
           const sel = selected?.includes(a.id);
           return (
