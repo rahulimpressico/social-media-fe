@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
-import { ArrowLeft, ChevronLeft, ChevronRight, Download, FileSpreadsheet, Plus, Upload } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Download, FileSpreadsheet, Plus, Trash2, Upload } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Button, Card, ErrorNote, Field, Input, PageHeader, Select, Spinner } from "../../components/ui";
@@ -10,7 +10,7 @@ import { atLeast, useCurrentWorkspace } from "../workspace/hooks";
 import { range } from "./CalendarsHome";
 import { EntryEditor } from "./EntryEditor";
 import { ImportWizard } from "./ImportWizard";
-import { LABEL, PLATFORMS, STATUSES, STATUS_DOT, addDays, parseYmd, useCal, useEntries, weekStart, ymd, type Cal, type Entry } from "./hooks";
+import { LABEL, PLATFORMS, STATUSES, STATUS_DOT, addDays, parseYmd, useCal, useDeleteCalendar, useEntries, weekStart, ymd, type Cal, type Entry } from "./hooks";
 import { DayList, MonthView, TableView, WeekView } from "./views";
 import { SheetCalendar } from "../sheet/SheetCalendar";
 
@@ -112,6 +112,8 @@ function ClassicDetail() {
   const refresh = () => { qc.invalidateQueries({ queryKey: ["entries"] }); qc.invalidateQueries({ queryKey: ["calendars"] }); qc.invalidateQueries({ queryKey: ["workload"] }); qc.invalidateQueries({ queryKey: ["history"] }); };
   const base = `/workspaces/${ws?.id}`;
   const move = useMutation({ mutationFn: (v: { id: string; date: string }) => api(`${base}/entries/${v.id}`, { method: "PATCH", json: { planned_date: v.date } }), onSuccess: refresh });
+  const nav = useNavigate();
+  const delCal = useDeleteCalendar(() => nav("/calendar"));
   const dup = useMutation({ mutationFn: (e: Entry) => api(`${base}/entries/${e.id}/duplicate`, { method: "POST" }), onSuccess: refresh });
   const dl = useMutation({ mutationFn: (k: "export" | "template") => download(`${base}/calendars/${id}/${k}`, k === "export" ? `${(cal.data?.name ?? "calendar").replace(/\W+/g, "-").toLowerCase()}.xlsx` : "content-calendar-template.xlsx") });
 
@@ -136,6 +138,7 @@ function ClassicDetail() {
             <Button variant="secondary" loading={dl.isPending && dl.variables === "export"} onClick={() => dl.mutate("export")}><Download className="size-4" aria-hidden />Export</Button>
             {canEdit && <><Button variant="secondary" onClick={() => setImporting(true)}><Upload className="size-4" aria-hidden />Import Excel</Button>
               <Button onClick={() => setEdit({ date: view === "month" ? day : ymd(cursor) })}><Plus className="size-4" aria-hidden />Add post</Button></>}
+            {canManage && <Button variant="danger" loading={delCal.isPending} onClick={() => delCal.ask(c.id, c.name)}><Trash2 className="size-4" aria-hidden />Delete</Button>}
           </div>} />
       <ErrorNote error={all.error ?? move.error ?? dup.error ?? dl.error} />
       <div role="tablist" aria-label="Calendar sections" className="-mx-1 mb-4 flex gap-1 overflow-x-auto px-1">

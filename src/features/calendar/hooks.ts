@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../services/api";
 import { useCurrentWorkspace } from "../workspace/hooks";
 
@@ -45,4 +45,12 @@ export function useEntries(calendarId: string | undefined) {
 export function useWorkspaceEntries(from: string, to: string) {
   const { ws } = useCurrentWorkspace();
   return useQuery({ queryKey: ["entries", ws?.id, "all", from, to], queryFn: () => api<Entry[]>(`/workspaces/${ws!.id}/calendar-entries?from=${from}&to=${to}`), enabled: !!ws });
+}
+
+/** Deletes a whole calendar (manager only) after a confirm; the caller decides where to go next. */
+export function useDeleteCalendar(onDone?: () => void) {
+  const { ws } = useCurrentWorkspace();
+  const qc = useQueryClient();
+  const m = useMutation({ mutationFn: (id: string) => api(`/workspaces/${ws!.id}/calendars/${id}`, { method: "DELETE" }), onSuccess: () => { qc.invalidateQueries({ queryKey: ["calendars"] }); onDone?.(); } });
+  return { ...m, ask: (id: string, name: string) => { if (confirm(`Delete calendar “${name}” and everything in it? This cannot be undone.`)) m.mutate(id); } };
 }

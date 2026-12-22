@@ -7,7 +7,7 @@ import { Divider, Label, Pick, SearchBox, tb, tbGhost, tbIcon } from "./toolbar"
 import { Button, Card, ErrorNote, Field, Input, Modal, Popover, Select, Spinner } from "../../components/ui";
 import { api } from "../../services/api";
 import { useBrands } from "../brands/hooks";
-import { useCalendars } from "../calendar/hooks";
+import { useCalendars, useDeleteCalendar } from "../calendar/hooks";
 import { atLeast, useCurrentWorkspace } from "../workspace/hooks";
 import { ColumnPanel } from "./ColumnPanel";
 import { blank, toText, useRowEditor, useRows, useSheet, type Col, type Row, type SheetCfg, type Tab } from "./data";
@@ -76,6 +76,7 @@ export function SheetCalendar({ calId }: { calId: string }) {
   const [openRow, setOpenRow] = useState<string | null>(null);
   const [importing, setImporting] = useState<boolean>(!!(loc.state as { import?: boolean } | null)?.import);
   const [dup, setDup] = useState(false);
+  const delCal = useDeleteCalendar(() => nav("/calendar"));
   const [renaming, setRenaming] = useState<string | null>(null);
   useEffect(() => { setFilters({}); setSort(null); setSearch(""); setOpenRow(null); setPanelCol(null); }, [tab?.id]);
 
@@ -138,6 +139,8 @@ export function SheetCalendar({ calId }: { calId: string }) {
             <button type="button" aria-label="Redo" title="Redo (Ctrl+Y)" disabled={!ed.canRedo} onClick={ed.redo} className={clsx(tbGhost, tbIcon)}><Redo2 className="size-4" aria-hidden /></button>
             <Divider />
             <button type="button" aria-label="Duplicate" title="Duplicate calendar" onClick={() => setDup(true)} className={clsx(tb, tbIcon)}><Copy className="size-4" aria-hidden /></button>
+            {atLeast(ws?.role, "manager") && <button type="button" aria-label="Delete calendar" title="Delete calendar" disabled={delCal.isPending} onClick={() => delCal.ask(calId, c.name)} className={clsx(tb, tbIcon, "hover:text-danger")}><Trash2 className="size-4" aria-hidden /></button>}
+            {sel.rows.length > 0 && <button type="button" aria-label="Delete selected rows" onClick={() => { if (confirm(`Delete ${sel.rows.length} row${sel.rows.length > 1 ? "s" : ""}?`)) { ed.run(sel.rows.map((id) => ({ op: "delete" as const, id }))); setSel({ rows: [], cols: [] }); } }} className={clsx(tb, "text-danger")}><Trash2 className="size-4" aria-hidden /><Label>Delete {sel.rows.length} row{sel.rows.length > 1 ? "s" : ""}</Label></button>}
             <button type="button" aria-label="Import Excel" title="Import Excel" onClick={() => setImporting(true)} className={tb}><Upload className="size-4" aria-hidden /><Label>Import Excel</Label></button></>}
           {tab && <ExportMenu calId={calId} calName={c.name} tab={tab} shownIds={shown.map((r) => r.id)} selection={sel} others={calOthers} />}
         </div>
