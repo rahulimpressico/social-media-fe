@@ -6,7 +6,7 @@ export class ApiError extends Error {
   }
 }
 
-const BASE = "/api/v1";
+export const BASE = `${(import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "")}/api/v1`;
 let refreshing: Promise<string | null> | null = null;
 
 /** Single-flight refresh: concurrent 401s share one rotation (rotation would otherwise trip reuse detection). */
