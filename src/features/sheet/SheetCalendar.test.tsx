@@ -14,7 +14,7 @@ const ROWS: Row[] = [
   { id: "r2", position: 2000, cells: { p: "Youtube", h: "Second item same day", r: "see doc" }, links: { r: "https://docs.example/1" } },
   { id: "r3", position: 3000, cells: {}, links: {} },
 ];
-const cal = { id: "c1", brand_id: null, brand_name: "", name: "Doctor", layout: "sheet", description: "", row_count: 3, updated_at: "2026-01-01T00:00:00Z", status: "draft", entry_count: 3, done_count: 0, notes: "", posting_rules: "", requires_approval: false, start_date: null, end_date: null };
+const cal = { id: "c1", brand_id: null, brand_name: "", name: "Brand plan", layout: "sheet", description: "", row_count: 3, updated_at: "2026-01-01T00:00:00Z", status: "draft", entry_count: 3, done_count: 0, notes: "", posting_rules: "", requires_approval: false, start_date: null, end_date: null };
 
 let rows: Row[], cols: Col[], calls: { url: string; method: string; body?: any }[]; // eslint-disable-line @typescript-eslint/no-explicit-any
 function server(role = "editor") {

@@ -38,7 +38,7 @@ function Nav() {
 
 /** The product, drawn in HTML/CSS: a browser frame with a calendar sheet, plus floating cards that drift at different speeds. */
 function HeroVisual() {
-  const rows = [["Mesotherapy for hair", "Reel", "Instagram", "Done"], ["3 mistakes after transplant", "Carousel", "Instagram", "Review"], ["Myth vs fact: PRP", "Short", "YouTube", "Draft"], ["Doctor Q&A", "Reel", "TikTok", "Draft"]];
+  const rows = [["Behind the scenes tour", "Reel", "Instagram", "Done"], ["3 mistakes to avoid", "Carousel", "Instagram", "Review"], ["Myth vs fact", "Short", "YouTube", "Draft"], ["Founder Q&A", "Reel", "TikTok", "Draft"]];
   const tone: Record<string, string> = { Done: "bg-success-bg text-success", Review: "bg-accent-soft text-accent-ink", Draft: "bg-surface-soft text-ink-2" };
   return (
     <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
@@ -48,7 +48,7 @@ function HeroVisual() {
         <div className="grid grid-cols-[3rem_1fr] gap-3 rounded-2xl bg-panel-bg p-3">
           <div className="space-y-2.5">{[Layers, Target, CalendarDays, Sparkles, BookOpen].map((I, i) => <div key={i} className={clsx("grid size-10 place-items-center rounded-xl", i === 2 ? "bg-accent text-white shadow-cta" : "bg-surface text-nav-icon")}><I className="size-[18px]" aria-hidden /></div>)}</div>
           <div className="min-w-0 space-y-2.5">
-            <div className="flex items-center justify-between"><p className="font-display font-bold">Harors wellness · December</p><span className="rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent-ink">Spreadsheet</span></div>
+            <div className="flex items-center justify-between"><p className="font-display font-bold">Acme Studio · December</p><span className="rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent-ink">Spreadsheet</span></div>
             <div className="overflow-hidden rounded-xl bg-surface shadow-card">
               <div className="grid grid-cols-[1.6fr_.7fr_.9fr_.7fr] gap-2 border-b border-divider bg-surface-soft px-3 py-2 text-[11px] font-semibold text-ink-2"><span>Hook</span><span>Format</span><span>Platform</span><span>Status</span></div>
               {rows.map(([h, f, p, st], i) => (
@@ -135,11 +135,11 @@ function Studio() {
           <div className={clsx(card, "space-y-4 p-6 shadow-[0_30px_70px_-20px_color-mix(in_srgb,var(--color-accent)_40%,transparent)]")}>
             <div className="flex items-center justify-between"><p className="inline-flex items-center gap-2 text-sm font-bold"><Sparkles className="size-4 text-accent" aria-hidden />Post pack</p><span className="rounded-full bg-surface-soft px-3 py-1 text-xs text-ink-2">Example output</span></div>
             <div className="space-y-2">
-              {["Your hairline did not move overnight. Here is what actually changed.", "Stop buying shampoo before you check this one thing.", "Three questions to ask before any hair transplant."].map((t, i) => (
+               {["Your content plan is not the problem. Your first line is.", "Stop posting daily before you check this one thing.", "Three questions to ask before you plan next month."].map((t, i) => (
                 <p key={t} style={{ animationDelay: `${i * 160}ms` }} className="rounded-xl bg-surface-soft px-4 py-3 text-sm font-medium">{i + 1}. {t}</p>))}
             </div>
-            <div className="rounded-xl bg-accent-soft/60 p-4 text-sm leading-relaxed"><p className="mb-1 text-xs font-bold text-accent-ink">Caption</p>Most people judge a result at week two. It takes months. Save this so you know what each stage should look like<span className="ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 bg-accent motion-safe:animate-caret" /></div>
-            <div className="flex flex-wrap gap-2 text-xs font-medium text-accent-ink">{["#hairtransplant", "#hairgrowth", "#skincareindia"].map((h) => <span key={h} className="rounded-full bg-accent-soft px-3 py-1">{h}</span>)}</div>
+            <div className="rounded-xl bg-accent-soft/60 p-4 text-sm leading-relaxed"><p className="mb-1 text-xs font-bold text-accent-ink">Caption</p>Most people judge a post by its likes. The first two seconds decide it. Save this and check your next hook against it<span className="ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 bg-accent motion-safe:animate-caret" /></div>
+            <div className="flex flex-wrap gap-2 text-xs font-medium text-accent-ink">{["#contentstrategy", "#socialmediatips", "#creatorgrowth"].map((h) => <span key={h} className="rounded-full bg-accent-soft px-3 py-1">{h}</span>)}</div>
           </div>
         </div>
       </Reveal>
@@ -164,7 +164,7 @@ function Calendar() {
             <div className="rounded-2xl bg-panel-bg p-4 shadow-card">
               <div className="grid grid-cols-4 gap-px overflow-hidden rounded-xl bg-border-soft text-xs">
                 {["Date", "Platform", "Hook", "Status"].map((h) => <div key={h} className="bg-surface-soft px-3 py-2 font-semibold">{h}</div>)}
-                {[["Dec 01", "Instagram", "Mesotherapy", "Done"], ["Dec 02", "YouTube", "Skin myths", "Draft"], ["Dec 03", "LinkedIn", "Clinic story", "Review"], ["Dec 04", "TikTok", "Q&A with doctor", "Draft"]].flatMap((r, ri) => r.map((c, ci) => (
+                {[["Dec 01", "Instagram", "Behind the scenes", "Done"], ["Dec 02", "YouTube", "Myth vs fact", "Draft"], ["Dec 03", "LinkedIn", "Brand story", "Review"], ["Dec 04", "TikTok", "Founder Q&A", "Draft"]].flatMap((r, ri) => r.map((c, ci) => (
                   <div key={`${ri}-${ci}`} className={clsx("bg-surface px-3 py-2.5", ri === 1 && ci === 2 && "relative z-10 outline outline-2 -outline-offset-2 outline-accent")}>{c}{ri === 1 && ci === 2 && <span className="ml-0.5 inline-block h-3.5 w-0.5 translate-y-0.5 bg-accent motion-safe:animate-caret" />}</div>)))}
               </div>
               <div className="mt-3 flex items-center justify-between text-xs text-ink-2"><span>Saved to your workspace</span><span className="inline-flex items-center gap-1 font-semibold text-accent-ink"><FileSpreadsheet className="size-3.5" aria-hidden />Export .xlsx</span></div>
