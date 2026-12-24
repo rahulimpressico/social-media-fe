@@ -5,14 +5,15 @@ import { api } from "../../services/api";
 import { useAuth } from "../../store/auth";
 import { ROLE_LABEL, useCurrentWorkspace, usePermissions, type Role } from "../workspace/hooks";
 
-const ROLES: Role[] = ["viewer", "editor", "manager", "admin", "owner"];
+const ROLES: Role[] = ["viewer", "editor", "team_lead", "manager", "admin", "owner"];
 /** [what, lowest role that can]. Mirrors backend/app/core/permissions.py; the server is the authority. */
 const ACCESS: [string, number][] = [
   ["View everything in the workspace", 0],
   ["Create and edit posts, ideas, notes, references, media; comment; request a review", 1],
-  ["Approve posts or request changes; delete calendars; manage brands", 2],
-  ["Invite members, assign roles (including admin), edit workspace settings", 3],
-  ["Delete the workspace", 4],
+  ["Assign tasks, review team work (first approval stage), see team and reports", 2],
+  ["Final approve or reject posts; delete calendars; manage brands and campaigns", 3],
+  ["Assign roles (including admin), edit workspace settings", 4],
+  ["Delete the workspace", 5],
 ];
 
 type Member = { id: string; user_id: string; role: Role; email: string; full_name: string };
