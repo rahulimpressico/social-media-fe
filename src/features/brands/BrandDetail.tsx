@@ -147,7 +147,7 @@ export function BrandDetail() {
   const del = useMutation({ mutationFn: () => api(`/workspaces/${ws!.id}/brands/${id}`, { method: "DELETE" }), onSuccess: () => { qc.invalidateQueries({ queryKey: ["brands", ws?.id] }); nav("/brands"); } });
   if (brand.isLoading) return <div className="grid place-items-center py-20"><Spinner /></div>;
   if (!brand.data) return <Card><Empty icon={<Users className="size-6" />} title="Brand not found">It may have been deleted. <Link to="/brands" className="text-brand-600">Back to brands</Link></Empty></Card>;
-  const b = brand.data, canEdit = atLeast(ws?.role, "editor"), manage = atLeast(ws?.role, "manager");
+  const b = brand.data, canEdit = atLeast(ws, "editor"), manage = atLeast(ws, "manager");
   return (
     <>
       <PageHeader title={b.name} description={b.website ? b.website.replace(/^https?:\/\//, "") : "No website yet"}

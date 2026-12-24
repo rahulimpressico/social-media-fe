@@ -22,7 +22,7 @@ export function NotesPanel({ entityType, entityId, className }: { entityType: En
   const [draft, setDraft] = useState({ title: "", body: "", url: "" });
   const key = ["notes", ws?.id, entityType, entityId];
   const list = useQuery({ queryKey: key, queryFn: () => api<Note[]>(`/workspaces/${ws!.id}/notes?entity_type=${entityType}&entity_id=${entityId}`), enabled: !!ws });
-  const canWrite = atLeast(ws?.role, "editor"), isManager = atLeast(ws?.role, "manager");
+  const canWrite = atLeast(ws, "editor"), isManager = atLeast(ws, "manager");
   const done = () => { qc.invalidateQueries({ queryKey: key }); setEditing(null); setDraft({ title: "", body: "", url: "" }); };
   const save = useMutation({
     mutationFn: () => editing

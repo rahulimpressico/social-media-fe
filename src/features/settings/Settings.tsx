@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
+import { Link } from "react-router-dom";
 import { z } from "zod";
 import { Button, Card, ErrorNote, Field, Input, PageHeader } from "../../components/ui";
 import { api } from "../../services/api";
@@ -88,6 +89,7 @@ export function Settings() {
       <div className="max-w-2xl space-y-4">
         <Profile />
         <Security />
+        {ws && <Link to="/settings/access" className="block"><Card className="p-5 hover:bg-surface-soft"><h2 className="font-medium">Team &amp; Permissions</h2><p className="mt-0.5 text-sm text-zinc-500">Roles, individual permissions, teams and client access.</p></Card></Link>}
         {ws && canManage(ws.role) && <WorkspaceSettings key={ws.id} ws={ws} />}
         {ws && <AiKeys key={`ai-${ws.id}`} canManageFree={canManage(ws.role)} />}
       </div>

@@ -67,7 +67,7 @@ function AssetDialog({ asset, onClose }: { asset: Asset; onClose: () => void }) 
         <a href={asset.url} download={asset.filename} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border-soft bg-surface px-4 text-sm font-semibold text-ink hover:bg-surface-soft sm:h-10">Download file</a>
         <NotesPanel entityType="media" entityId={asset.id} />
         <ErrorNote error={save.error ?? del.error} />
-        {atLeast(ws?.role, "editor") && <>
+        {atLeast(ws, "editor") && <>
           <label className="block space-y-1.5"><span className="text-[13px] font-medium text-zinc-700">Tags (comma separated)</span><Input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="summer, product, promo" /></label>
           <div className="grid grid-cols-2 gap-3">
             <label className="block space-y-1.5"><span className="text-[13px] font-medium text-zinc-700">Folder</span><Select value={folder} onChange={(e) => setFolder(e.target.value)}><option value="">None</option>{folders.data?.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</Select></label>
@@ -88,7 +88,7 @@ export function MediaPage() {
   const [folderName, setFolderName] = useState<string | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const folders = useFolders();
-  const canWrite = atLeast(ws?.role, "editor");
+  const canWrite = atLeast(ws, "editor");
   const upload = useMutation({
     mutationFn: async (files: File[]) => {
       const errs: string[] = [];

@@ -1,35 +1,34 @@
 import clsx from "clsx";
-import { Sparkles, BarChart3, Bell, BookOpen, CalendarDays, Check, ChevronsUpDown, GitCompare, ShieldCheck, Images, LogOut, Menu, Plus, Search, Settings, Swords, Target, Telescope, Users, X, type LucideIcon, Home, NotebookPen, Bookmark, Compass, Lightbulb, Megaphone, ListChecks } from "lucide-react";
+import { Sparkles, BarChart3, BookOpen, CalendarDays, Check, ChevronsUpDown, ShieldCheck, Images, LogOut, Menu, Plus, Search, Settings, Target, Telescope, Users, X, type LucideIcon, Home, NotebookPen, Bookmark, Compass, Lightbulb, Megaphone, ListChecks } from "lucide-react";
 import { useState } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useSignOut } from "../../features/auth/hooks";
 import { ROLE_LABEL, useCurrentWorkspace } from "../../features/workspace/hooks";
 import { useAuth, useWorkspaceStore } from "../../store/auth";
+import { NotificationsBell } from "../../features/collab/Notifications";
 import { CREDIT, Drawer, Logo, menuItem, Popover } from "../ui";
 
-type NavItem = { label: string; icon: LucideIcon; to?: string; end?: boolean };
+type NavItem = { label: string; icon: LucideIcon; to?: string; end?: boolean; group: string; match?: string };
 /** Items without `to` belong to modules that are not built yet; they render as disabled. */
 export const NAV: NavItem[] = [
-  { to: "/", label: "Daily Workspace", icon: Home, end: true },
-  { to: "/brands", label: "My Brands", icon: Target },
-  { to: "/competitors/research", label: "Competitor Research", icon: Telescope },
-  { to: "/competitors/compare", label: "Competitor Comparison", icon: GitCompare },
-  { to: "/competitors/outperform", label: "Outperform Competitors", icon: Swords },
-  { to: "/notes", label: "Notes & Documentation", icon: NotebookPen },
-  { to: "/references", label: "Reference Library", icon: Bookmark },
-  { to: "/strategies", label: "Strategy Management", icon: Compass },
-  { to: "/ideas", label: "Content Ideas Bank", icon: Lightbulb },
-  { to: "/calendar", label: "Content Calendar", icon: CalendarDays },
-  { to: "/media", label: "Media Library", icon: Images },
-  { to: "/campaigns", label: "Campaign Management", icon: Megaphone },
-  { to: "/tasks", label: "Tasks & Work Management", icon: ListChecks },
-  { to: "/research", label: "Research Library", icon: BookOpen },
-  { to: "/studio", label: "AI Research & Studio", icon: Sparkles },
-  { to: "/overview", label: "Reports & Insights", icon: BarChart3 },
-  { to: "/team", label: "Team & Collaboration", icon: Users },
-  { to: "/settings", label: "Settings", icon: Settings },
+  { to: "/", label: "Daily Workspace", icon: Home, end: true, group: "" },
+  { to: "/calendar", label: "Content Calendar", icon: CalendarDays, group: "Plan" },
+  { to: "/campaigns", label: "Campaigns", icon: Megaphone, group: "Plan" },
+  { to: "/strategies", label: "Strategy", icon: Compass, group: "Plan" },
+  { to: "/ideas", label: "Content Ideas", icon: Lightbulb, group: "Create" },
+  { to: "/studio", label: "AI Studio", icon: Sparkles, group: "Create" },
+  { to: "/media", label: "Media Library", icon: Images, group: "Create" },
+  { to: "/competitors/research", match: "/competitors", label: "Competitors", icon: Telescope, group: "Research" },
+  { to: "/references", label: "Reference Library", icon: Bookmark, group: "Research" },
+  { to: "/research", label: "Research Library", icon: BookOpen, group: "Research" },
+  { to: "/notes", label: "Notes & Docs", icon: NotebookPen, group: "Research" },
+  { to: "/brands", label: "My Brands", icon: Target, group: "Brands" },
+  { to: "/tasks", label: "Tasks", icon: ListChecks, group: "Team" },
+  { to: "/team", label: "Team", icon: Users, group: "Team" },
+  { to: "/overview", label: "Reports", icon: BarChart3, group: "Insights" },
+  { to: "/settings", label: "Settings", icon: Settings, group: "Account" },
 ];
-const ADMIN_NAV: NavItem = { to: "/admin", label: "Admin", icon: ShieldCheck };
+const ADMIN_NAV: NavItem = { to: "/admin", label: "Admin", icon: ShieldCheck, group: "Account" };
 
 
 const initial = (s: string) => s.trim().charAt(0).toUpperCase();
@@ -37,6 +36,7 @@ const iconBtn = "grid size-[2.625rem] shrink-0 place-items-center rounded-xl tex
 
 /** `always` shows labels (drawer); otherwise labels collapse to an icon rail below xl. */
 function Sidebar({ always, onNavigate }: { always?: boolean; onNavigate?: () => void }) {
+  const loc = useLocation();
   const isAdmin = useAuth((s) => s.user?.is_super_admin);
   const items = isAdmin ? [...NAV, ADMIN_NAV] : NAV;
   const text = always ? "" : "sr-only xl:not-sr-only";
@@ -45,11 +45,13 @@ function Sidebar({ always, onNavigate }: { always?: boolean; onNavigate?: () => 
     <>
       <nav aria-label="Main" className="scroll-thin min-h-0 flex-1 overflow-y-auto px-4 pb-8 pt-2 [mask-image:linear-gradient(to_bottom,black_calc(100%-2rem),transparent)]">
         <ul className="space-y-1">
-          {items.map(({ to, label, icon: Icon, end }) => (
+          {items.map(({ to, label, icon: Icon, end, group, match }, i) => (
             <li key={label}>
+              {group && group !== items[i - 1]?.group && <p className={clsx("px-3.5 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-nav-icon", !always && "hidden xl:block")}>{group}</p>}
+              {group && group !== items[i - 1]?.group && !always && <hr aria-hidden className="mx-2 my-2 border-divider xl:hidden" />}
               {to ? (
                 <NavLink to={to} end={end} onClick={onNavigate} title={label}
-                  className={({ isActive }) => clsx(row, "transition-colors", isActive ? "bg-accent-soft font-semibold text-accent-ink" : "font-medium text-nav hover:bg-surface-soft [&_svg]:text-nav-icon")}>
+                  className={({ isActive }) => clsx(row, "transition-colors", (match ? loc.pathname.startsWith(match) : isActive) ? "bg-accent-soft font-semibold text-accent-ink" : "font-medium text-nav hover:bg-surface-soft [&_svg]:text-nav-icon")}>
                   <Icon className="size-4 flex-none" aria-hidden />
                   <span className={clsx(text, "whitespace-nowrap")}>{label}</span>
                 </NavLink>
@@ -165,9 +167,7 @@ export function AppShell() {
               <div className="flex min-w-0 flex-1 basis-0 justify-end md:basis-40 md:justify-center"><GlobalSearch /></div>
               <div className="flex shrink-0 items-center gap-1 sm:gap-2">
                 <Link to="/workspaces/new" aria-label="New workspace" title="New workspace" className={clsx(iconBtn, "bg-accent-soft text-accent-ink")}><Plus className="size-[18px]" aria-hidden /></Link>
-                <Popover align="right" trigger={({ toggle }) => <button onClick={toggle} aria-label="Notifications" className={iconBtn}><Bell className="size-[18px]" aria-hidden /></button>}>
-                  {() => <p className="px-3 py-4 text-sm text-ink-2">No notifications yet.</p>}
-                </Popover>
+                <NotificationsBell btn={iconBtn} />
                 <Popover align="right" trigger={({ toggle }) => (
                   <button onClick={toggle} aria-label="Account menu" className="flex h-11 items-center gap-2 rounded-full bg-surface pr-1 shadow-card md:pr-3">
                     <span className="grid size-11 place-items-center rounded-full bg-accent-soft text-sm font-semibold text-accent-ink md:ml-1 md:size-9">{initial(user.full_name)}</span>
@@ -175,7 +175,7 @@ export function AppShell() {
                   </button>
                 )}>
                   {(close) => (<>
-                    <div className="px-2.5 py-2"><p className="truncate text-sm font-medium">{user.full_name}</p><p className="truncate text-xs text-ink-2">{user.email}</p>{ws && <p className="mt-1 text-xs text-ink-2">{ROLE_LABEL[ws.role]}</p>}</div>
+                    <div className="px-2.5 py-2"><p className="truncate text-sm font-medium">{user.full_name}</p><p className="truncate text-xs text-ink-2">{user.email}</p>{ws && <p className="mt-1 text-xs text-ink-2">{(ROLE_LABEL[ws.role as keyof typeof ROLE_LABEL] ?? ws.role)}</p>}</div>
                     <div className="my-1 border-t border-divider" />
                     <Link to="/settings" className={menuItem} onClick={close}><Settings className="size-4" aria-hidden />Settings</Link>
                     <button className={menuItem} onClick={() => { close(); signOut(); }}><LogOut className="size-4" aria-hidden />Sign out</button>

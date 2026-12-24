@@ -5,6 +5,7 @@ import { Button, ErrorNote, Field, Input, Modal, Select } from "../../components
 import { api } from "../../services/api";
 import { MediaBrowser, Thumb } from "../media/MediaPage";
 import { useAssets } from "../media/hooks";
+import { Discussion } from "../collab/Discussion";
 import { LinkedRecords } from "../modules/links";
 import { useCurrentWorkspace } from "../workspace/hooks";
 import { LABEL, PLATFORMS, POST_TYPES, STATUSES, type Entry, type EntryDraft, type Platform } from "./hooks";
@@ -111,7 +112,7 @@ export function EntryEditor({ calendarId, entry, date, canEdit, onClose }: { cal
           </div>
         )}
       </form>
-      {entry && <div className="mt-5"><LinkedRecords type="entry" id={entry.id} /></div>}
+      {entry && <div className="mt-5 space-y-4"><Discussion type="entry" id={entry.id} /><LinkedRecords type="entry" id={entry.id} /></div>}
     </Modal>
     {picker && (
       <Modal wide title="Attach media" onClose={() => setPicker(false)}>

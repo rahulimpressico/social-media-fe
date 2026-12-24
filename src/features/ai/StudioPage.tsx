@@ -105,7 +105,7 @@ export function StudioPage() {
   const run = useMutation({
     mutationFn: () => api<Run>(`/workspaces/${ws!.id}/ai/agents/${agent}`, { method: "POST", json: { ...f, brand_id: f.brand_id || null, use_paid: keys.data?.my_paid ? usePaid : null, live: live && !!current?.live } }),
   });
-  const canRun = atLeast(ws?.role, "editor");
+  const canRun = atLeast(ws, "editor");
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
   const notConfigured = run.error instanceof ApiError && run.error.code === "not_configured";
   const current = agents.data?.find((a) => a.id === agent);

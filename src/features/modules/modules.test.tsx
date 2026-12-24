@@ -145,10 +145,10 @@ test("strategy editor shows version history and restores an earlier version", as
 test("daily workspace shows every section, completes a task, and remembers a hidden section", async () => {
   const row = (id: string, title: string, extra = {}) => ({ id, type: "task", title, href: `/tasks?open=${id}`, ...extra });
   const daily = { today_tasks: [row("t1", "Send report", { due_date: "2026-01-01", priority: "high" })], reminders: [row("t2", "Call client")], pending_tasks: [], overdue_count: 2, important_notes: [row("n1", "Brand voice")], pinned_references: [], upcoming_posts: [row("e1", "P-001 Launch", { planned_date: "2026-01-02", calendar: "Q1", status: "draft" })], pending_approvals: [], new_ideas: [], active_campaigns: [], recent_research: [], recent_strategies: [] };
-  const { unmount } = mount(<DailyWorkspace />, "editor", { "GET daily": daily, "PATCH tasks/t1": {} });
+  const { unmount } = mount(<DailyWorkspace />, "editor", { "GET daily": daily, "GET reviews/pending": [], "PATCH tasks/t1": {} });
   expect(await screen.findByRole("heading", { name: "Today's tasks" })).toBeInTheDocument();
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Good (morning|afternoon|evening), Ann$/);
-  for (const h of ["Today's tasks", "Pending tasks", "Upcoming content posts", "Pending approvals", "Important notes", "Pinned references", "New content ideas", "Active campaigns", "Recent research", "Recently updated strategies"]) expect(screen.getByRole("heading", { name: h })).toBeInTheDocument();
+  for (const h of ["Today's tasks", "Pending tasks", "Upcoming content posts", "Needs approval", "Important notes", "Pinned references", "New content ideas", "Active campaigns", "Recent research", "Recently updated strategies"]) expect(screen.getByRole("heading", { name: h })).toBeInTheDocument();
   expect(screen.getByRole("status")).toHaveTextContent("2 overdue tasks · 1 reminder due");
   expect(screen.getByRole("link", { name: "Brand voice" })).toHaveAttribute("href", "/tasks?open=n1");
   await userEvent.click(screen.getByRole("checkbox", { name: "Mark Send report done" }));
@@ -157,7 +157,7 @@ test("daily workspace shows every section, completes a task, and remembers a hid
   await userEvent.click(screen.getByRole("checkbox", { name: "Recent research" }));
   expect(screen.queryByRole("heading", { name: "Recent research" })).not.toBeInTheDocument();
   unmount();
-  mount(<DailyWorkspace />, "editor", { "GET daily": daily });
+  mount(<DailyWorkspace />, "editor", { "GET daily": daily, "GET reviews/pending": [] });
   await screen.findByRole("heading", { name: "Today's tasks" });
   expect(screen.queryByRole("heading", { name: "Recent research" })).not.toBeInTheDocument(); // layout persisted
 });

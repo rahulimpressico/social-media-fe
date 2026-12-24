@@ -13,7 +13,7 @@ type Linked = { link_id: string; type: LinkType; id: string; label: string; titl
 export function LinkedRecords({ type, id }: { type: LinkType; id: string }) {
   const { ws } = useCurrentWorkspace();
   const qc = useQueryClient();
-  const canEdit = atLeast(ws?.role, "editor");
+  const canEdit = atLeast(ws, "editor");
   const [adding, setAdding] = useState(false);
   const [kind, setKind] = useState<LinkType>(LINK_TYPES.find(([t]) => t !== type)![0]);
   const [q, setQ] = useState("");

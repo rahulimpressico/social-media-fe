@@ -44,6 +44,7 @@ function server(role = "editor") {
     if (url.endsWith("/sheet-export")) return new Response(new Blob(["x"]), { status: 200 });
     if (url.endsWith("/calendars/c1")) return j(cal);
     if (url.endsWith("/calendars")) return j([cal]);
+    if (url.includes("/comments")) return j({ state: "", items: [] });
     if (url.includes("/members")) return j([{ full_name: "Priya" }]);
     if (url.includes("/brands")) return j([]);
     return j([{ id: "w1", name: "Acme", slug: "a", timezone: "UTC", role }]);

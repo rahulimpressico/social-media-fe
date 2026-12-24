@@ -46,7 +46,7 @@ export function CalendarsHome() {
   const q = useCalendars();
   const [open, setOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
-  const canEdit = atLeast(ws?.role, "editor"), canManage = atLeast(ws?.role, "manager");
+  const canEdit = atLeast(ws, "editor"), canManage = atLeast(ws, "manager");
   const del = useDeleteCalendar();
   return (
     <>

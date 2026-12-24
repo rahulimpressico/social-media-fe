@@ -28,11 +28,12 @@ export function Button({ variant = "primary", loading, className, children, disa
 const box = "h-control w-full rounded-xl border border-border-soft bg-surface-soft text-base placeholder:text-ink-2/70 focus:border-accent focus:bg-surface focus:outline-none focus:ring-[3px] focus:ring-accent/25 sm:text-sm";
 const field = clsx(box, "px-3.5");
 
-export function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
+export function Field({ label, error, hint, children }: { label: string; error?: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block space-y-1.5">
       <span className="text-[13px] font-medium text-ink-label">{label}</span>
       {children}
+      {hint && !error && <span className="block text-xs text-ink-2">{hint}</span>}
       {error && <span role="alert" className="block text-xs text-red-600">{error}</span>}
     </label>
   );

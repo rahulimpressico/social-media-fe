@@ -49,8 +49,8 @@ function CreateUser({ onClose, onDone }: { onClose: () => void; onDone: () => vo
         <Field label="Email (login)" error={errs.email}><Input type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></Field>
         <Field label="Initial password" error={errs.password}><Input type="text" autoComplete="off" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></Field>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="Workspace (optional)"><Select value={f.workspace_id} onChange={(e) => setF({ ...f, workspace_id: e.target.value })}><option value="">None</option>{workspaces.data?.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}</Select></Field>
-          <Field label="Role"><Select value={f.role} disabled={!f.workspace_id} onChange={(e) => setF({ ...f, role: e.target.value })}>{ASSIGNABLE.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}</Select></Field>
+          <Field label="Workspace (optional)"><Select value={f.workspace_id} onChange={(e) => setF({ ...f, workspace_id: e.target.value })}><option value="">None (no workspace)</option>{workspaces.data?.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}</Select></Field>
+          <Field label="Role" hint={f.workspace_id ? undefined : "Choose a workspace first: a role applies inside a workspace"}><Select value={f.role} disabled={!f.workspace_id} onChange={(e) => setF({ ...f, role: e.target.value })}>{ASSIGNABLE.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}</Select></Field>
         </div>
         <p className="text-xs text-ink-2">The account is active and email-verified immediately. Share the password securely; the user can change it in Settings.</p>
         <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={onClose}>Cancel</Button><Button type="submit" loading={m.isPending}>Create user</Button></div>

@@ -32,12 +32,15 @@ export function CompetitorAi() {
   const shown = run.data?.mode === mode ? run.data : undefined;
   return (
     <>
+      <div role="tablist" aria-label="Competitor tools" className="mb-4 flex gap-1 overflow-x-auto">
+        {(Object.keys(MODES) as Mode[]).map((k) => <Link key={k} role="tab" aria-selected={k === mode} to={`/competitors/${k}`} className={`flex min-h-11 shrink-0 items-center rounded-2xl px-4 text-sm font-semibold ${k === mode ? "bg-accent-soft text-accent-ink" : "text-ink-2 hover:bg-surface-soft"}`}>{MODES[k].title.replace("Competitor ", "")}</Link>)}
+      </div>
       <PageHeader title={m.title} description={m.desc + " AI-generated draft, so review before using."} />
       <Card className="mb-4 space-y-4 p-5">
         {brands.isLoading ? <Spinner /> : !brands.data?.length ? <p className="text-sm">Add a brand first in <Link to="/brands" className="font-semibold text-accent-ink underline">My Brands</Link>.</p> : (<>
           <Field label="Brand"><Select value={brand} onChange={(e) => { setBrandId(e.target.value); run.reset(); }}>{brands.data.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</Select></Field>
           <p className="text-sm text-ink-2">{comps.data?.length ? <>Competitors: <strong>{comps.data.slice(0, 5).map((c) => c.name).join(", ")}</strong></> : <>No competitors yet. Add them on the <Link to={`/brands/${brand}`} className="font-semibold text-accent-ink underline">brand page</Link>.</>}</p>
-          {atLeast(ws?.role, "editor") && <Button loading={run.isPending} disabled={!comps.data?.length} onClick={() => run.mutate()}><Sparkles className="size-4" aria-hidden />Generate</Button>}
+          {atLeast(ws, "editor") && <Button loading={run.isPending} disabled={!comps.data?.length} onClick={() => run.mutate()}><Sparkles className="size-4" aria-hidden />Generate</Button>}
         </>)}
       </Card>
       <ErrorNote error={run.error ?? save.error} />

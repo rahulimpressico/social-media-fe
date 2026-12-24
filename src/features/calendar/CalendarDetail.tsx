@@ -98,7 +98,7 @@ function ClassicDetail() {
   const qc = useQueryClient();
   const cal = useCal(id);
   const all = useEntries(id);
-  const canEdit = atLeast(ws?.role, "editor"), canManage = atLeast(ws?.role, "manager");
+  const canEdit = atLeast(ws, "editor"), canManage = atLeast(ws, "manager");
   const today = ymd(new Date());
   const [tab, setTab] = useState<Tab>("plan");
   const [view, setView] = useState<View>("month");

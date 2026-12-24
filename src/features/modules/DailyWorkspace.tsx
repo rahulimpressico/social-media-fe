@@ -17,7 +17,7 @@ const WIDGETS: Widget[] = [
   { id: "today_tasks", title: "Today's tasks", empty: "Nothing due today.", cta: ["Open tasks", "/tasks"], meta: (r) => [r.due_date, cap(r.priority ?? "")].filter(Boolean).join(" · "), complete: true },
   { id: "pending_tasks", title: "Pending tasks", empty: "No open tasks assigned to you.", cta: ["Open tasks", "/tasks"], meta: (r) => [r.due_date ? `Due ${r.due_date}` : "No date", cap(r.status ?? "")].join(" · "), complete: true },
   { id: "upcoming_posts", title: "Upcoming content posts", empty: "No posts in the next 7 days.", cta: ["Open calendar", "/calendar"], meta: (r) => `${r.planned_date} · ${r.calendar} · ${cap(r.status ?? "")}` },
-  { id: "pending_approvals", title: "Pending approvals", empty: "No posts waiting for review.", cta: ["Open calendar", "/calendar"], meta: (r) => `${r.planned_date} · ${r.calendar}` },
+  { id: "pending_approvals", title: "Needs approval", empty: "Nothing waiting for review.", cta: ["Open calendar", "/calendar"], meta: (r) => `${r.planned_date} · ${r.calendar}` },
   { id: "important_notes", title: "Important notes", empty: "Pin a note to keep it here.", cta: ["Open notes", "/notes"], meta: (r) => r.category ?? "" },
   { id: "pinned_references", title: "Pinned references", empty: "Bookmark a reference to keep it here.", cta: ["Open references", "/references"], meta: (r) => cap(r.platform ?? "") },
   { id: "new_ideas", title: "New content ideas", empty: "No new ideas waiting.", cta: ["Open ideas", "/ideas"], meta: (r) => `${cap(r.platform ?? "")} · ${cap(r.priority ?? "")} priority` },
@@ -60,6 +60,7 @@ export function DailyWorkspace() {
   const [custom, setCustom] = useState(false);
   const q = useQuery({ queryKey: ["daily", ws?.id], queryFn: () => api<Daily>(`/workspaces/${ws!.id}/daily`), enabled: !!ws });
   const done = useMutation({ mutationFn: (id: string) => api(`/workspaces/${ws!.id}/tasks/${id}`, { method: "PATCH", json: { status: "completed" } }), onSuccess: () => { qc.invalidateQueries({ queryKey: ["daily"] }); qc.invalidateQueries({ queryKey: ["tasks"] }); } });
+  const review = useQuery({ queryKey: ["pending-reviews", ws?.id], queryFn: () => api<{ type: string; id: string; title: string; href: string; requested_at: string }[]>(`/workspaces/${ws!.id}/reviews/pending`), enabled: !!ws });
   const save = (l: Layout) => { setLayout(l); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { /* private mode: layout just won't persist */ } };
   const move = (i: number, d: number) => { const l = [...layout]; [l[i], l[i + d]] = [l[i + d], l[i]]; save(l); };
   const hour = new Date().getHours();
@@ -91,7 +92,7 @@ export function DailyWorkspace() {
           </div>
         )}
         <div className={clsx("grid gap-4 lg:grid-cols-2")}>
-          {layout.filter((l) => l.show).map((l) => { const w = WIDGETS.find((x) => x.id === l.id)!; return <WidgetCard key={w.id} w={w} rows={d[w.id] as Row[]} complete={(id) => done.mutate(id)} />; })}
+          {layout.filter((l) => l.show).map((l) => { const w = WIDGETS.find((x) => x.id === l.id)!; return <WidgetCard key={w.id} w={w} rows={w.id === "pending_approvals" ? [...d.pending_approvals, ...(review.data ?? []).map((r) => ({ ...r, planned_date: r.requested_at.slice(0, 10), calendar: "review requested" }))] : (d[w.id] as Row[])} complete={(id) => done.mutate(id)} />; })}
         </div>
         {!layout.some((l) => l.show) && <p className="rounded-2xl bg-surface-soft p-6 text-center text-sm text-ink-2">All sections are hidden. Use Customize to show some.</p>}
       </>)}

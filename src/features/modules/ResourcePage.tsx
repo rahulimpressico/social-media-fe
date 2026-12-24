@@ -8,6 +8,7 @@ import { api, ApiError } from "../../services/api";
 import { useBrands } from "../brands/hooks";
 import { atLeast, useCurrentWorkspace, type Role } from "../workspace/hooks";
 import { FieldView, toLocalInput, type FieldDef, type Form } from "./fields";
+import { Discussion } from "../collab/Discussion";
 import { LinkedRecords, Versions } from "./links";
 import { type LinkType, type Page } from "./hooks";
 
@@ -75,6 +76,7 @@ function Editor({ cfg, item, base, canWrite, onClose, onSaved }: { cfg: Config; 
       {saved ? (
         <div className="mt-5 space-y-4">
           {cfg.editorExtra?.(saved, { refresh: refreshSaved, canWrite })}
+          <Discussion type={cfg.link} id={saved.id} />
           <LinkedRecords type={cfg.link} id={saved.id} />
           {cfg.versioned && <Versions path={cfg.path} id={saved.id} canEdit={canWrite} onRestored={refreshSaved} />}
         </div>
@@ -89,7 +91,7 @@ export function ResourcePage({ cfg }: { cfg: Config }) {
   const qc = useQueryClient();
   const [sp, setSp] = useSearchParams();
   const brands = useBrands();
-  const canWrite = atLeast(ws?.role, cfg.writeRole);
+  const canWrite = atLeast(ws, cfg.writeRole);
   const [q, setQ] = useState(""), [applied, setApplied] = useState("");
   const [filters, setFilters] = useState<Record<string, string>>({});
   const [sort, setSort] = useState(cfg.defaultSort), [order, setOrder] = useState(cfg.sortOrder ?? "desc");

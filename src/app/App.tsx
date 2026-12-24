@@ -17,6 +17,7 @@ import { CalendarDetail } from "../features/calendar/CalendarDetail";
 import { CalendarsHome } from "../features/calendar/CalendarsHome";
 import { Overview } from "../features/dashboard/Overview";
 import { Settings } from "../features/settings/Settings";
+import { Access } from "../features/team/Access";
 import { Team } from "../features/team/Team";
 import { useWorkspaces } from "../features/workspace/hooks";
 import { CreateWorkspacePage } from "../features/workspace/pages";
@@ -81,6 +82,7 @@ export function AppRoutes() {
           <Route path="/calendar/:id" element={<CalendarDetail />} />
           <Route path="/media" element={<MediaPage />} />
           <Route path="/team" element={<Team />} />
+          <Route path="/settings/access" element={<Access />} />
           <Route path="/settings" element={<Settings />} />
         </Route>
       </Route>

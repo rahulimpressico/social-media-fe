@@ -40,7 +40,7 @@ export function BrandsPage() {
   const nav = useNavigate();
   const brands = useBrands();
   const [open, setOpen] = useState(false);
-  const canCreate = atLeast(ws?.role, "manager");
+  const canCreate = atLeast(ws, "manager");
   return (
     <>
       <PageHeader title="My brands" description="Each brand has a website-based knowledge profile and its own set of competitors."
